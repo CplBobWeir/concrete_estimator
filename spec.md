@@ -117,10 +117,65 @@ The following records the seven suggestions from the design review. The proposed
 
 Host the app as a static GitHub Pages site built from one `index.html` file. Keep the page markup, styles, and client-side calculation logic in that file. No framework, build step, backend, or external service is required. Estimate inputs remain in the current browser page and are not persisted.
 
-## Validation cases
+## Validation plan
 
-1. **Combined shapes, waste, truckloads, and costs:** enter one slab measuring 12 ft by 10 ft by 6 in; two footings each measuring 3 ft by 2 ft by 12 in; and one cylindrical column measuring 24 in in diameter by 10 ft high. Set waste to 10%, truck capacity to 2 yd³ per truckload, material rate to $150.00 USD per yd³, labor rate to $75.00 USD per yd³, and delivery charge to $100.00 USD per truckload. Expected displayed results: base volume 3.83 yd³; waste volume 0.38 yd³; order volume 4.21 yd³; 3 truckloads; material cost $631.99 USD; labor cost $287.27 USD; delivery cost $300.00 USD; total cost $1,219.25 USD using full-precision costs.
-2. **Zero waste:** enter one slab measuring 9 ft by 9 ft by 4 in, set waste to 0%, truck capacity to 2 yd³ per truckload, and all cost rates to $0.00 USD per their applicable units. Expected results: base volume 1.00 yd³; waste volume 0.00 yd³; order volume 1.00 yd³; 1 truckload.
-3. **Exact truck capacity:** use the same slab and zero waste, set truck capacity to 1 yd³ per truckload, material and labor rates to $0.00 USD per yd³, and delivery charge to $0.00 USD per truckload. Expected order volume is 1.00 yd³ and the estimate is 1 truckload.
-4. **Slightly over truck capacity:** enter one slab measuring 9 ft by 9 ft by 4.04 in, set waste to 0%, truck capacity to 1 yd³ per truckload, material and labor rates to $0.00 USD per yd³, and delivery charge to $0.00 USD per truckload. Expected order volume is 1.01 yd³ and the estimate is 2 truckloads.
-5. **Validation:** zero or negative dimensions, zero or negative truck capacity, non-positive or fractional quantities, non-finite numeric values, negative waste, and negative cost rates must be rejected with a clear message. Do not present a valid-looking estimate until the user corrects invalid or missing required inputs.
+**Verification status:** The calculations and expected outputs below require independent team verification before building.
+
+### Sources
+
+- The rectangular-prism formula `length × width × height` follows the cuboid volume example in [Math Is Fun, Volume](https://www.mathsisfun.com/geometry/volume.html).
+- The cylindrical formula `π × radius² × height` follows [Math Is Fun, Cylinder](https://www.mathsisfun.com/geometry/cylinder.html).
+- [NIST Guide to the SI, Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8) lists the exact factors `1 ft = 0.3048 m`, `1 in = 0.0254 m`, and `1 yd = 0.9144 m`. Their ratios give `12 in = 1 ft` and `3 ft = 1 yd`; cubing the latter gives `27 ft³ = 1 yd³`. Thus, convert inches to feet by dividing by 12 and cubic feet to cubic yards by dividing by 27.
+- Waste, truckload, and cost rules are the estimator's specified business rules, not geometric conversions from these references.
+
+### Hand-worked cases
+
+Use full precision for the steps below. Display volumes to two decimal places in cubic yards, costs to two decimal places in US dollars, and truckload counts as whole truckloads. Cost values are calculated from the unrounded volumes and rates.
+
+1. **One slab**
+   - **Inputs:** One slab; length 12 ft; width 10 ft; thickness 6 in; quantity 1; waste 0%; capacity 1 yd³ per truckload; material rate $0.00 USD per yd³; labor rate $0.00 USD per yd³; delivery charge $0.00 USD per truckload.
+   - **Calculation:** Thickness = `6 in ÷ (12 in/ft) = 0.5 ft`. Slab volume = `12 ft × 10 ft × 0.5 ft = 60 ft³`. Convert to cubic yards: `60 ft³ ÷ (27 ft³/yd³) = 2.222222... yd³`. Base volume = `2.222222... yd³`; waste volume = `2.222222... yd³ × 0% = 0 yd³`; order volume = `2.222222... yd³`. Truckloads = `ceil(2.222222... yd³ ÷ 1 yd³/truckload) = 3 truckloads`. Material, labor, and delivery costs are each `$0.00 USD` because their rates are zero; total cost is `$0.00 USD`.
+   - **Expected display:** Slab and base volume `2.22 yd³`; waste `0.00 yd³`; order `2.22 yd³`; `3 truckloads`; each cost and total `$0.00 USD`.
+
+2. **Two rectangular footings**
+   - **Inputs:** One footing entry; length 3 ft; width 2 ft; depth 12 in; quantity 2; waste 0%; capacity 1 yd³ per truckload; material rate $0.00 USD per yd³; labor rate $0.00 USD per yd³; delivery charge $0.00 USD per truckload.
+   - **Calculation:** Depth = `12 in ÷ (12 in/ft) = 1 ft`. One footing volume = `3 ft × 2 ft × 1 ft = 6 ft³`, or `6 ft³ ÷ (27 ft³/yd³) = 0.222222... yd³`. Entry volume = `0.222222... yd³ × 2 = 0.444444... yd³`. Base volume = `0.444444... yd³`; waste volume = `0 yd³`; order volume = `0.444444... yd³`. Truckloads = `ceil(0.444444... yd³ ÷ 1 yd³/truckload) = 1 truckload`. Material, labor, and delivery costs are each `$0.00 USD`; total cost is `$0.00 USD`.
+   - **Expected display:** Each footing `0.22 yd³`; entry and base volume `0.44 yd³`; waste `0.00 yd³`; order `0.44 yd³`; `1 truckload`; each cost and total `$0.00 USD`.
+
+3. **One cylindrical column**
+   - **Inputs:** One cylindrical column; diameter 24 in; height 10 ft; quantity 1; waste 0%; capacity 1 yd³ per truckload; material rate $0.00 USD per yd³; labor rate $0.00 USD per yd³; delivery charge $0.00 USD per truckload.
+   - **Calculation:** Radius = `24 in ÷ 2 = 12 in`, then `12 in ÷ (12 in/ft) = 1 ft`. Column volume = `π × (1 ft)² × 10 ft = 10π ft³`. Convert to cubic yards: `10π ft³ ÷ (27 ft³/yd³) = 1.163552834... yd³`. Base volume = `1.163552834... yd³`; waste volume = `0 yd³`; order volume = `1.163552834... yd³`. Truckloads = `ceil(1.163552834... yd³ ÷ 1 yd³/truckload) = 2 truckloads`. Material, labor, and delivery costs are each `$0.00 USD`; total cost is `$0.00 USD`.
+   - **Expected display:** Column and base volume `1.16 yd³`; waste `0.00 yd³`; order `1.16 yd³`; `2 truckloads`; each cost and total `$0.00 USD`.
+
+4. **Combined project with waste and costs**
+   - **Inputs:** One slab measuring 12 ft by 10 ft by 6 in, quantity 1; two footings each measuring 3 ft by 2 ft by 12 in; one cylindrical column measuring 24 in in diameter by 10 ft high, quantity 1; waste 10%; capacity 2 yd³ per truckload; material rate $150.00 USD per yd³; labor rate $75.00 USD per yd³; delivery charge $100.00 USD per truckload.
+   - **Shape calculations:** Slab = `12 ft × 10 ft × (6 in ÷ (12 in/ft)) ÷ (27 ft³/yd³) = 2.222222222... yd³`. Two footings = `2 × 3 ft × 2 ft × (12 in ÷ (12 in/ft)) ÷ (27 ft³/yd³) = 0.444444444... yd³`. Column = `π × (24 in ÷ (24 in/ft))² × 10 ft ÷ (27 ft³/yd³) = 1.163552834... yd³`.
+   - **Project calculations:** Base = `2.222222222... yd³ + 0.444444444... yd³ + 1.163552834... yd³ = 3.830219501... yd³`. Waste = `3.830219501... yd³ × (10% ÷ 100) = 0.383021950... yd³`. Order = `3.830219501... yd³ + 0.383021950... yd³ = 4.213241451... yd³`. Truckloads = `ceil(4.213241451... yd³ ÷ (2 yd³/truckload)) = 3 truckloads`.
+   - **Cost calculations:** Material = `4.213241451... yd³ × $150.00 USD/yd³ = $631.986217... USD`. Labor = `3.830219501... yd³ × $75.00 USD/yd³ = $287.266462... USD`. Delivery = `3 truckloads × $100.00 USD/truckload = $300.00 USD`. Full-precision total = `$631.986217... USD + $287.266462... USD + $300.00 USD = $1,219.252680... USD`.
+   - **Expected display:** Slab `2.22 yd³`; two-footing entry `0.44 yd³`; column `1.16 yd³`; base `3.83 yd³`; waste `10%` and `0.38 yd³`; order `4.21 yd³`; `3 truckloads`; material `$631.99 USD`; labor `$287.27 USD`; delivery `$300.00 USD`; total `$1,219.25 USD`.
+   - **Rounding note:** Independently rounding the three displayed costs and adding them gives `$1,219.26 USD`, while rounding the full-precision total gives `$1,219.25 USD`. The difference is `$0.01 USD`; do not silently adjust either result. The policy for reconciling displayed line items and total remains pending teammate confirmation in the Design review.
+
+### Property checks
+
+- **Volume:** For positive dimensions and quantity, each shape volume is positive. Doubling any slab or footing dimension, or its quantity, doubles its volume. Doubling a column's diameter quadruples its volume; doubling its height or quantity doubles its volume. The combined base volume equals the sum of its entry volumes. Equivalent dimensions after exact unit conversion produce the same volume.
+- **Waste:** At `0%`, waste volume is `0 yd³` and order volume equals base volume. For nonnegative waste, order volume is at least base volume. Increasing the waste percentage cannot decrease waste or order volume.
+- **Truck capacity:** For positive order volume and capacity, truckloads equal `ceil(order volume ÷ capacity)` and are a whole-number count. Increasing order volume cannot decrease truckloads; increasing capacity cannot increase truckloads. An order exactly equal to capacity needs one truckload, while any positive amount above capacity requires another truckload.
+- **Costs:** Material cost equals order volume times material rate; labor cost equals base volume times labor rate; delivery cost equals truckloads times delivery charge. Zero rates produce `$0.00 USD` for that cost. Raising a nonnegative rate or delivery charge cannot reduce its corresponding cost. The full-precision total equals the sum of the three full-precision costs; displayed values are rounded independently as explained in the combined-project case.
+
+### Edge cases
+
+5. **Zero waste and exact truck capacity**
+   - **Inputs:** One slab measuring 9 ft by 9 ft by 4 in; quantity 1; waste 0%; capacity 1 yd³ per truckload; all cost rates and delivery charge `$0.00 USD` in their specified units.
+   - **Calculation:** Thickness = `4 in ÷ (12 in/ft) = 1/3 ft`. Volume = `9 ft × 9 ft × (1/3 ft) = 27 ft³`; `27 ft³ ÷ (27 ft³/yd³) = 1 yd³`. Waste = `1 yd³ × 0% = 0 yd³`. Order = `1 yd³`; truckloads = `ceil(1 yd³ ÷ (1 yd³/truckload)) = 1 truckload`.
+   - **Expected display:** Base `1.00 yd³`; waste `0.00 yd³`; order `1.00 yd³`; `1 truckload`; all costs `$0.00 USD`.
+
+6. **Decimal dimension slightly above capacity**
+   - **Inputs:** One slab measuring 9 ft by 9 ft by 4.04 in; quantity 1; waste 0%; capacity 1 yd³ per truckload; all cost rates and delivery charge `$0.00 USD` in their specified units. The finite decimal thickness is valid.
+   - **Calculation:** Thickness = `4.04 in ÷ (12 in/ft) = 0.336666... ft`. Volume = `9 ft × 9 ft × 0.336666... ft = 27.27 ft³`; `27.27 ft³ ÷ (27 ft³/yd³) = 1.01 yd³`. Waste = `0 yd³`; order = `1.01 yd³`; truckloads = `ceil(1.01 yd³ ÷ (1 yd³/truckload)) = 2 truckloads`.
+   - **Expected display:** Base and order `1.01 yd³`; waste `0.00 yd³`; `2 truckloads`; all costs `$0.00 USD`.
+
+7. **Invalid input handling**
+   - **Negative dimension input:** slab length 9 ft, width `-9 ft`, thickness 4 in, quantity 1, with all other required settings valid. Expected: highlight width, show an error, and withhold the estimate.
+   - **Missing input:** slab length 9 ft, width blank, thickness 4 in, quantity 1, with all other required settings valid. Expected: highlight width, show a required-field message, and withhold the estimate.
+   - **Zero truck capacity:** valid slab dimensions 9 ft by 9 ft by 4 in and quantity 1, but capacity `0 yd³ per truckload`, with all other required settings valid. Expected: highlight capacity, show an error, and withhold the estimate.
+   - **Additional invalid values:** zero or negative dimensions, non-positive or fractional quantities, negative waste, negative cost rates, and non-finite numeric values must each be rejected with a clear message. Do not show a valid-looking result while any required input is missing or invalid.

@@ -23,3 +23,9 @@
 - **Prompt:** Update `spec.md` based on design-review suggestions 1 through 6 with the specified decisions, reject suggestion 7, document all seven suggestions and rationale as pending teammate confirmation, update this log, commit and push, and do not write application code.
 - **Changed:** Updated calculation and interaction requirements, required-input labels, precision rules, and validation cases. Added the seven-item Design review section with proposed decisions pending teammate confirmation. Updated this log; no application code was written.
 - **Worked:** Yes. The updated specification and its calculation checks passed; changes were committed and pushed.
+
+## 2026-11-30
+- **Who:** Cooper Gatens
+- **Prompt:** Complete the validation plan with hand-worked cases for each shape and a combined project, exact inputs and outputs, calculations, sources, property and edge checks, rounding explanations, and independent team verification status. Follow `AGENTS.md`, update this log, commit and push, and write no application code.
+- **Changed:** Added sourced formulas and unit conversions, six worked calculation cases, property checks, invalid-input cases, rounding details, and an independent-verification requirement. Updated this log; no application code was written.
+- **Worked:** Yes. Numerical checks passed; the documentation changes were committed and pushed.
