@@ -113,6 +113,22 @@ The following records the seven suggestions from the design review. The proposed
    - **Reasoning:** These features are unnecessary for the initial estimator and would expand its scope beyond the core calculations and on-page summary.
    - **Status:** Pending teammate confirmation.
 
+## Team workflow
+
+The responsibility split below is provisional and pending teammate confirmation. These roles are not assigned to named individuals.
+
+- **Repository owner:** concrete volume calculations, shape inputs, unit conversions, and input validation.
+- **Second team member:** waste calculations, truckload estimates, cost calculations, and the results interface.
+- **Both team members:** validation testing, documentation, interface improvements, and presentation preparation.
+
+Each team member will:
+
+- Enter their own AI prompts and ensure the prompt log identifies who entered each prompt.
+- Make their own GitHub commits.
+- Pull the latest shared changes before each work session.
+- Push changes after they pass validation; rerun the documented validation plan after every application change.
+- Export their own agent chats before final submission.
+
 ## Platform and structure
 
 Host the app as a static GitHub Pages site built from one `index.html` file. Keep the page markup, styles, and client-side calculation logic in that file. No framework, build step, backend, or external service is required. Estimate inputs remain in the current browser page and are not persisted.

@@ -29,3 +29,9 @@
 - **Prompt:** Complete the validation plan with hand-worked cases for each shape and a combined project, exact inputs and outputs, calculations, sources, property and edge checks, rounding explanations, and independent team verification status. Follow `AGENTS.md`, update this log, commit and push, and write no application code.
 - **Changed:** Added sourced formulas and unit conversions, six worked calculation cases, property checks, invalid-input cases, rounding details, and an independent-verification requirement. Updated this log; no application code was written.
 - **Worked:** Yes. Numerical checks passed; the documentation changes were committed and pushed.
+
+## 2026-11-30
+- **Who:** Cooper Gatens
+- **Prompt:** Read `spec.md` and add a provisional Team workflow section with the proposed role split and each member's AI prompt, GitHub commit, pull, push, and chat-export responsibilities. Follow `AGENTS.md`, update this log, commit and push, and write no application code.
+- **Changed:** Added the provisional responsibilities and collaboration/submission workflow to `spec.md`. Updated this log; no application code was written.
+- **Worked:** Yes. Documentation validation passed, and the changes were committed and pushed.
