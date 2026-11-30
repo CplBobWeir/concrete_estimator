@@ -17,3 +17,9 @@
 - **Prompt:** Review `spec.md` for problems, missing requirements, calculation errors, usability, and suitability for the CCE 270 final project. Provide numbered suggestions, do not edit the spec or write application code, and update this log.
 - **Changed:** Reviewed the design and recorded numbered recommendations in the response. Updated this log only; `spec.md` and application code were not changed.
 - **Worked:** Yes. The design review is complete, with no calculation errors found in the documented formulas or example.
+
+## 2026-11-30
+- **Who:** Cooper Gatens
+- **Prompt:** Update `spec.md` based on design-review suggestions 1 through 6 with the specified decisions, reject suggestion 7, document all seven suggestions and rationale as pending teammate confirmation, update this log, commit and push, and do not write application code.
+- **Changed:** Updated calculation and interaction requirements, required-input labels, precision rules, and validation cases. Added the seven-item Design review section with proposed decisions pending teammate confirmation. Updated this log; no application code was written.
+- **Worked:** Yes. The updated specification and its calculation checks passed; changes were committed and pushed.
