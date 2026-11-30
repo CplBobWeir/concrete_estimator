@@ -35,3 +35,9 @@
 - **Prompt:** Read `spec.md` and add a provisional Team workflow section with the proposed role split and each member's AI prompt, GitHub commit, pull, push, and chat-export responsibilities. Follow `AGENTS.md`, update this log, commit and push, and write no application code.
 - **Changed:** Added the provisional responsibilities and collaboration/submission workflow to `spec.md`. Updated this log; no application code was written.
 - **Worked:** Yes. Documentation validation passed, and the changes were committed and pushed.
+
+## 2026-11-30
+- **Who:** Cooper Gatens
+- **Prompt:** Perform a final review of `spec.md`, clarify the combined-case waste calculation, align footing outputs with the Outputs requirements, check internal consistency, keep confirmation and independent verification pending, update this log, commit and push, and write no application code.
+- **Changed:** Rewrote the combined waste calculation as base volume multiplied by 0.10 and specified per-footing volumes alongside the footing-entry subtotal. Updated this log; no application code was written.
+- **Worked:** Yes. The calculations and documentation checks passed; teammate confirmation and independent verification remain pending.

@@ -51,7 +51,7 @@ Keep full precision during calculations and round only displayed results. Displa
 
 Show:
 
-- Volume for each shape entry and the combined base volume, in cubic yards.
+- Volume for each physical item and each shape-entry subtotal, in cubic yards; when an entry quantity is greater than one, show both the per-item volume and the quantity-adjusted subtotal. Also show the combined base volume.
 - Waste allowance, including the entered percentage and its volume in cubic yards.
 - Adjusted order volume, in cubic yards.
 - Estimated number of truckloads, in truckloads. This is a delivery-load estimate, not a count of distinct physical vehicles.
@@ -165,10 +165,10 @@ Use full precision for the steps below. Display volumes to two decimal places in
 
 4. **Combined project with waste and costs**
    - **Inputs:** One slab measuring 12 ft by 10 ft by 6 in, quantity 1; two footings each measuring 3 ft by 2 ft by 12 in; one cylindrical column measuring 24 in in diameter by 10 ft high, quantity 1; waste 10%; capacity 2 yd³ per truckload; material rate $150.00 USD per yd³; labor rate $75.00 USD per yd³; delivery charge $100.00 USD per truckload.
-   - **Shape calculations:** Slab = `12 ft × 10 ft × (6 in ÷ (12 in/ft)) ÷ (27 ft³/yd³) = 2.222222222... yd³`. Two footings = `2 × 3 ft × 2 ft × (12 in ÷ (12 in/ft)) ÷ (27 ft³/yd³) = 0.444444444... yd³`. Column = `π × (24 in ÷ (24 in/ft))² × 10 ft ÷ (27 ft³/yd³) = 1.163552834... yd³`.
-   - **Project calculations:** Base = `2.222222222... yd³ + 0.444444444... yd³ + 1.163552834... yd³ = 3.830219501... yd³`. Waste = `3.830219501... yd³ × (10% ÷ 100) = 0.383021950... yd³`. Order = `3.830219501... yd³ + 0.383021950... yd³ = 4.213241451... yd³`. Truckloads = `ceil(4.213241451... yd³ ÷ (2 yd³/truckload)) = 3 truckloads`.
+   - **Shape calculations:** Slab = `12 ft × 10 ft × (6 in ÷ (12 in/ft)) ÷ (27 ft³/yd³) = 2.222222222... yd³`. One footing = `3 ft × 2 ft × (12 in ÷ (12 in/ft)) ÷ (27 ft³/yd³) = 0.222222222... yd³`; two-footing entry subtotal = `2 × 0.222222222... yd³ = 0.444444444... yd³`. Column = `π × (24 in ÷ (24 in/ft))² × 10 ft ÷ (27 ft³/yd³) = 1.163552834... yd³`.
+   - **Project calculations:** Base = `2.222222222... yd³ + 0.444444444... yd³ + 1.163552834... yd³ = 3.830219501... yd³`. Waste = `3.830219501... yd³ × 0.10 = 0.383021950... yd³`. Order = `3.830219501... yd³ + 0.383021950... yd³ = 4.213241451... yd³`. Truckloads = `ceil(4.213241451... yd³ ÷ (2 yd³/truckload)) = 3 truckloads`.
    - **Cost calculations:** Material = `4.213241451... yd³ × $150.00 USD/yd³ = $631.986217... USD`. Labor = `3.830219501... yd³ × $75.00 USD/yd³ = $287.266462... USD`. Delivery = `3 truckloads × $100.00 USD/truckload = $300.00 USD`. Full-precision total = `$631.986217... USD + $287.266462... USD + $300.00 USD = $1,219.252680... USD`.
-   - **Expected display:** Slab `2.22 yd³`; two-footing entry `0.44 yd³`; column `1.16 yd³`; base `3.83 yd³`; waste `10%` and `0.38 yd³`; order `4.21 yd³`; `3 truckloads`; material `$631.99 USD`; labor `$287.27 USD`; delivery `$300.00 USD`; total `$1,219.25 USD`.
+   - **Expected display:** Slab `2.22 yd³`; each footing `0.22 yd³`; two-footing entry subtotal `0.44 yd³`; column `1.16 yd³`; base `3.83 yd³`; waste `10%` and `0.38 yd³`; order `4.21 yd³`; `3 truckloads`; material `$631.99 USD`; labor `$287.27 USD`; delivery `$300.00 USD`; total `$1,219.25 USD`.
    - **Rounding note:** Independently rounding the three displayed costs and adding them gives `$1,219.26 USD`, while rounding the full-precision total gives `$1,219.25 USD`. The difference is `$0.01 USD`; do not silently adjust either result. The policy for reconciling displayed line items and total remains pending teammate confirmation in the Design review.
 
 ### Property checks
