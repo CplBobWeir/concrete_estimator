@@ -1,16 +1,18 @@
 # Team Agent Rules
 
 - Read spec.md before making any changes once it exists.
-- After each request, add an entry to prompts.md containing:
-  - Who entered the prompt (use git config user.name).
-  - What they asked.
-  - What was changed.
+- Each team member must maintain an individual Markdown prompt log at `prompt-logs/<Git user.name>.md`. Use `git config user.name` to determine the filename, replacing characters that are invalid in filenames with underscores. Do not add new entries to the shared `prompts.md`; preserve it as a historical record.
+- After each request, add an entry to your individual prompt log containing:
+  - Date and time.
+  - The complete, verbatim user prompt.
+  - A summary of work performed.
+  - Files changed.
   - Whether it worked.
 - Pull before starting each work session.
-- Push after every change that passes validation.
+- Commit and push each change after it passes validation.
 - Use US customary units.
 - Label all numerical outputs with their units.
-- Rerun the validation cases in spec.md after every application change.
+- Run appropriate validation after every change. Rerun the validation cases in spec.md after every application change.
 - Do not write application code until the design is complete.
 - Build one feature at a time.
 - Do not resolve merge conflicts without team approval.
