@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17251f">
+  <meta name="theme-color" content="#002E5D">
   <title>Concrete Estimator</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #1c2923;
-      --muted: #68746d;
-      --line: #e2e5df;
-      --paper: #fffefa;
-      --canvas: #f3f2ec;
-      --forest: #20342b;
-      --forest-light: #314a3c;
-      --orange: #e97837;
-      --orange-dark: #bc5425;
-      --sage: #edf1e9;
-      --shadow: 0 16px 42px rgba(34, 46, 38, .07);
+      --ink: #15283A;
+      --muted: #596C7F;
+      --line: #DCE3EA;
+      --paper: #FFFFFF;
+      --canvas: #F2F4F7;
+      --navy: #002E5D;
+      --royal: #0062B8;
+      --royal-dark: #004F95;
+      --blue-soft: #EAF2F9;
+      --shadow: 0 16px 42px rgba(0, 46, 93, .08);
       font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
@@ -32,7 +31,7 @@
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 86% 0%, rgba(226, 232, 220, .8), transparent 34rem),
+        radial-gradient(ellipse at 86% 0%, rgba(0, 98, 184, .08), transparent 34rem),
         var(--canvas);
       font-size: 15px;
       line-height: 1.5;
@@ -52,13 +51,13 @@
     }
 
     :focus-visible {
-      outline: 3px solid rgba(233, 120, 55, .55);
+      outline: 3px solid rgba(0, 98, 184, .45);
       outline-offset: 3px;
     }
 
     .site-header {
       color: #fff;
-      background: var(--forest);
+      background: var(--navy);
     }
 
     .header-inner,
@@ -81,7 +80,7 @@
       align-items: center;
       gap: 12px;
       color: inherit;
-      font-size: 15px;
+      font-size: 20px;
       font-weight: 750;
       letter-spacing: -.02em;
       text-decoration: none;
@@ -89,25 +88,52 @@
 
     .brand-mark {
       display: grid;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       place-items: center;
       border: 1px solid rgba(255, 255, 255, .22);
       border-radius: 10px;
       color: #fff;
-      background: var(--orange);
+      background: var(--royal);
     }
 
     .brand-mark svg {
-      width: 21px;
-      height: 21px;
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 1px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.15;
+    }
+
+    .course-line {
+      margin: -4px 0 11px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+
+    .team-credit {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
     }
 
     .header-note {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      color: #d3ddd4;
+      color: #D7E7F5;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .12em;
@@ -118,7 +144,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #e9a16f;
+      background: #78B8F0;
       content: "";
     }
 
@@ -136,7 +162,7 @@
 
     .eyebrow {
       margin: 0 0 12px;
-      color: var(--orange-dark);
+      color: var(--royal);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: .15em;
@@ -173,10 +199,10 @@
       align-items: center;
       gap: 11px;
       padding: 12px 15px;
-      border: 1px solid #dfe4dc;
+      border: 1px solid var(--line);
       border-radius: 12px;
-      color: var(--forest-light);
-      background: rgba(255, 254, 250, .75);
+      color: var(--navy);
+      background: rgba(255, 255, 255, .82);
       font-size: 12px;
       font-weight: 700;
     }
@@ -184,7 +210,7 @@
     .intro-stamp svg {
       width: 18px;
       height: 18px;
-      color: var(--orange-dark);
+      color: var(--royal);
     }
 
     .workspace {
@@ -202,7 +228,7 @@
 
     .panel {
       overflow: hidden;
-      border: 1px solid #e7e8e2;
+      border: 1px solid #E1E6EC;
       border-radius: 16px;
       background: var(--paper);
       box-shadow: var(--shadow);
@@ -220,7 +246,7 @@
     .section-kicker {
       display: block;
       margin-bottom: 5px;
-      color: var(--orange-dark);
+      color: var(--royal);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: .13em;
@@ -248,7 +274,7 @@
     }
 
     .required-mark {
-      color: var(--orange-dark);
+      color: var(--royal);
       font-weight: 800;
     }
 
@@ -273,10 +299,10 @@
       height: 35px;
       flex: 0 0 auto;
       place-items: center;
-      border: 1px solid #e5e9e1;
+      border: 1px solid #D7E4F0;
       border-radius: 10px;
-      color: var(--forest-light);
-      background: var(--sage);
+      color: var(--royal);
+      background: var(--blue-soft);
     }
 
     .shape-icon svg {
@@ -304,7 +330,7 @@
 
     .concrete-entry {
       padding: 15px;
-      border: 1px solid #e8e9e3;
+      border: 1px solid #E4E9EF;
       border-radius: 12px;
       background: #fff;
     }
@@ -318,7 +344,7 @@
     }
 
     .entry-type {
-      color: #768078;
+      color: var(--muted);
       font-size: 10px;
       font-weight: 800;
       letter-spacing: .1em;
@@ -329,15 +355,15 @@
       padding: 4px 7px;
       border: 0;
       border-radius: 6px;
-      color: #79827b;
+      color: #60758A;
       background: transparent;
       font-size: 12px;
       font-weight: 650;
     }
 
     .remove-button:hover {
-      color: #a43e2d;
-      background: #fbefeb;
+      color: var(--navy);
+      background: var(--blue-soft);
     }
 
     .entry-fields {
@@ -354,7 +380,7 @@
     .field {
       display: block;
       min-width: 0;
-      color: #4a574f;
+      color: #40566B;
       font-size: 11px;
       font-weight: 700;
       line-height: 1.25;
@@ -367,7 +393,7 @@
       height: 40px;
       margin-top: 6px;
       padding: 0 11px;
-      border: 1px solid #dfe3dd;
+      border: 1px solid #D7E0E9;
       border-radius: 8px;
       color: var(--ink);
       background: #fff;
@@ -377,17 +403,34 @@
     }
 
     .field input::placeholder {
-      color: #b1b8b2;
+      color: #65788B;
     }
 
     .field input:hover {
-      border-color: #bfc9bf;
+      border-color: #AFC2D4;
     }
 
     .field input:focus {
-      border-color: var(--orange);
+      border-color: var(--royal);
       outline: none;
-      box-shadow: 0 0 0 3px rgba(233, 120, 55, .13);
+      box-shadow: 0 0 0 3px rgba(0, 98, 184, .14);
+    }
+
+    .field input[aria-invalid="true"] {
+      border-color: #A12637;
+    }
+
+    .field input[aria-invalid="true"]:focus {
+      box-shadow: 0 0 0 3px rgba(161, 38, 55, .14);
+    }
+
+    .field-error {
+      display: block;
+      margin-top: 5px;
+      color: #8F2030;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
     }
 
     input[type="number"] {
@@ -414,8 +457,8 @@
       padding: 7px 10px;
       border: 0;
       border-radius: 7px;
-      color: var(--forest-light);
-      background: #f0f3ee;
+      color: var(--royal-dark);
+      background: var(--blue-soft);
       font-size: 12px;
       font-weight: 750;
       transition: color .15s ease, background .15s ease;
@@ -423,7 +466,7 @@
 
     .add-button:hover {
       color: #fff;
-      background: var(--forest-light);
+      background: var(--royal);
     }
 
     .add-button svg {
@@ -434,10 +477,10 @@
     .empty-state {
       margin: 0;
       padding: 12px 14px;
-      border: 1px dashed #dce1d9;
+      border: 1px dashed #D3DEE8;
       border-radius: 9px;
       color: var(--muted);
-      background: #fafbf8;
+      background: #FAFCFE;
       font-size: 12px;
     }
 
@@ -455,7 +498,7 @@
     .field-hint {
       display: block;
       margin-top: 6px;
-      color: #89928a;
+      color: var(--muted);
       font-size: 10px;
       font-weight: 500;
       line-height: 1.35;
@@ -470,11 +513,11 @@
 
     .summary-card {
       overflow: hidden;
-      border: 1px solid #293d32;
+      border: 1px solid var(--navy);
       border-radius: 16px;
       color: #fff;
-      background: var(--forest);
-      box-shadow: 0 18px 44px rgba(26, 42, 33, .17);
+      background: var(--navy);
+      box-shadow: 0 18px 44px rgba(0, 46, 93, .2);
     }
 
     .summary-head {
@@ -483,7 +526,7 @@
     }
 
     .summary-head .section-kicker {
-      color: #f1a370;
+      color: #B8D9F5;
     }
 
     .summary-head h2 {
@@ -494,7 +537,7 @@
 
     .summary-head p {
       margin: 0;
-      color: #becbc0;
+      color: #D3E1EE;
       font-size: 12px;
     }
 
@@ -504,7 +547,7 @@
 
     .summary-label {
       margin: 0 0 11px;
-      color: #b9c9bc;
+      color: #C0D6E9;
       font-size: 10px;
       font-weight: 800;
       letter-spacing: .12em;
@@ -518,12 +561,54 @@
       border-bottom: 1px solid rgba(255, 255, 255, .13);
     }
 
+    .shape-volume-group {
+      display: grid;
+      gap: 8px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .shape-volume-group:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .shape-volume-heading {
+      color: #fff;
+      font-weight: 750;
+    }
+
+    .entry-volume-result {
+      display: grid;
+      gap: 6px;
+      margin-left: 7px;
+      padding: 9px 10px;
+      border-left: 2px solid #78B8F0;
+      border-radius: 0 8px 8px 0;
+      background: rgba(0, 98, 184, .2);
+    }
+
+    .entry-volume-name {
+      margin: 0 0 1px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .entry-volume-result .summary-row {
+      font-size: 11px;
+    }
+
+    .entry-volume-result .summary-row output {
+      font-size: 11px;
+    }
+
     .summary-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      color: #d4ded5;
+      color: #E0EAF3;
       font-size: 12px;
     }
 
@@ -559,11 +644,11 @@
       padding: 13px 14px;
       border: 1px solid rgba(255, 255, 255, .12);
       border-radius: 10px;
-      background: rgba(255, 255, 255, .06);
+      background: rgba(0, 98, 184, .28);
     }
 
     .truckload-tile span:first-child {
-      color: #d1dbd2;
+      color: #E0EAF3;
       font-size: 12px;
       font-weight: 650;
     }
@@ -577,7 +662,7 @@
 
     .delivery-note {
       margin: 10px 0 0;
-      color: #aebdb1;
+      color: #C2D3E2;
       font-size: 10px;
       line-height: 1.45;
     }
@@ -606,7 +691,7 @@
     }
 
     .cost-total output {
-      color: #f7a16d;
+      color: #A9D2F5;
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -.035em;
@@ -619,15 +704,15 @@
       margin-top: 19px;
       border: 0;
       border-radius: 9px;
-      color: #8b8e86;
-      background: #d9ddd5;
+      color: #52677D;
+      background: #E1E7ED;
       font-size: 13px;
       font-weight: 800;
     }
 
     .calculation-status {
       margin: 10px 0 0;
-      color: #bac8bc;
+      color: #C4D5E4;
       font-size: 11px;
       line-height: 1.5;
       text-align: center;
@@ -638,9 +723,9 @@
       align-items: flex-start;
       gap: 12px;
       padding: 16px;
-      border: 1px solid #e2e6df;
+      border: 1px solid var(--line);
       border-radius: 13px;
-      background: rgba(255, 254, 250, .72);
+      background: rgba(255, 255, 255, .8);
     }
 
     .assumption-icon {
@@ -650,8 +735,8 @@
       flex: 0 0 auto;
       place-items: center;
       border-radius: 8px;
-      color: #7b573b;
-      background: #f4e8d9;
+      color: var(--royal);
+      background: var(--blue-soft);
     }
 
     .assumption-icon svg {
@@ -673,21 +758,27 @@
     }
 
     .site-footer {
-      border-top: 1px solid #e0e2db;
+      border-top: 1px solid var(--line);
     }
 
     .footer-inner {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       padding-block: 18px 26px;
-      color: #778078;
+      color: var(--muted);
       font-size: 11px;
     }
 
     .footer-inner p {
       margin: 0;
+    }
+
+    .footer-disclaimer {
+      flex-basis: 100%;
+      font-size: 10px;
     }
 
     @media (max-width: 930px) {
@@ -777,12 +868,20 @@
 
       .brand {
         gap: 8px;
-        font-size: 13px;
+      }
+
+      .brand-title {
+        font-size: 16px;
       }
 
       .brand-mark {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-mark svg {
+        width: 20px;
+        height: 20px;
       }
 
       .header-note {
@@ -848,7 +947,9 @@
             <path d="m4.5 8.7 7.5 4.2 7.5-4.2M12 13v6.5M8 6.3l8 4.6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span>Concrete Estimator</span>
+        <span class="brand-copy">
+          <span class="brand-title">Concrete Estimator</span>
+        </span>
       </a>
       <span class="header-note">Preliminary project estimate</span>
     </div>
@@ -858,8 +959,10 @@
     <section class="intro" aria-labelledby="page-title">
       <div>
         <p class="eyebrow">Plan the pour</p>
+        <p class="course-line">Brigham Young University | CCE 270 | Final Project</p>
         <h1 id="page-title">A clearer start to your concrete estimate.</h1>
         <p class="intro-copy">Add the concrete elements in your project and enter your estimating assumptions. Your project summary is ready for the next step.</p>
+        <p class="team-credit">Team: Two Guys, a Guy, and a Dream</p>
       </div>
       <div class="intro-stamp">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1057,23 +1160,24 @@
           <div class="summary-head">
             <span class="section-kicker">03 / Estimate summary</span>
             <h2 id="summary-title">Project estimate</h2>
-            <p>Your calculated quantities and costs will appear here.</p>
+            <p>Base volume, waste, order volume, and truckloads appear here; cost calculations remain placeholders.</p>
           </div>
           <div class="summary-body">
             <p class="summary-label">Concrete by shape</p>
-            <div class="quantity-list">
+            <div class="quantity-list" id="volume-results" aria-live="polite" aria-relevant="additions text">
               <div class="summary-row"><span>Slabs</span><output>— yd³</output></div>
               <div class="summary-row"><span>Rectangular footings</span><output>— yd³</output></div>
               <div class="summary-row"><span>Cylindrical columns</span><output>— yd³</output></div>
             </div>
             <div class="volume-group">
-              <div class="summary-row"><span>Base volume</span><output>— yd³</output></div>
-              <div class="summary-row"><span>Waste allowance</span><output>— % · — yd³</output></div>
-              <div class="summary-row"><span>Adjusted order</span><output>— yd³</output></div>
+              <div class="summary-row"><span>Base volume</span><output id="base-volume-output">— yd³</output></div>
+              <div class="summary-row"><span>Waste allowance</span><output id="waste-output">— % · — yd³</output></div>
+              <div class="summary-row"><span>Total order volume</span><output id="order-volume-output">— yd³</output></div>
+              <div class="summary-row"><span>Truck capacity</span><output id="truck-capacity-output">— yd³ / truckload</output></div>
             </div>
             <div class="truckload-tile">
               <span>Estimated truckloads</span>
-              <output>— truckloads</output>
+              <output id="truckloads-output">— truckloads</output>
             </div>
             <p class="delivery-note">Delivery-load estimate; not a count of distinct physical vehicles.</p>
             <div class="cost-list" aria-label="Estimated cost breakdown">
@@ -1082,8 +1186,8 @@
               <div class="summary-row"><span>Delivery</span><output>$— USD</output></div>
               <div class="cost-total"><span>Total estimate</span><output>$— USD</output></div>
             </div>
-            <button class="summary-action" type="button" disabled aria-describedby="calculation-status">Calculate estimate</button>
-            <p class="calculation-status" id="calculation-status">Calculation functionality is not implemented yet.</p>
+            <button class="summary-action" id="calculate-button" type="button" aria-describedby="calculation-status">Calculate</button>
+            <p class="calculation-status" id="calculation-status" role="status" aria-live="polite">Calculates base volume, waste, and truckloads only. Costs remain placeholders.</p>
           </div>
         </section>
 
@@ -1102,8 +1206,9 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Concrete Estimator <span aria-hidden="true">·</span> Project planning interface</p>
+      <p>Two Guys, a Guy, and a Dream <span aria-hidden="true">·</span> Brigham Young University | CCE 270 | Final Project</p>
       <p>Dimensions in US customary units</p>
+      <p class="footer-disclaimer">Independent student project; not an official Brigham Young University product or endorsement.</p>
     </div>
   </footer>
 
@@ -1183,15 +1288,411 @@
   </template>
 
   <script>
+    const shapeDefinitions = [
+      {
+        key: "slab",
+        label: "Slabs",
+        entryLabel: "Slab entry",
+        listId: "slab-entries",
+        dimensions: [
+          { key: "length", name: "slab-length", label: "Length", unit: "ft" },
+          { key: "width", name: "slab-width", label: "Width", unit: "ft" },
+          { key: "thickness", name: "slab-thickness", label: "Thickness", unit: "in" }
+        ],
+        quantityName: "slab-quantity",
+        calculateItemVolume: ({ length, width, thickness }) =>
+          length * width * (thickness / 12) / 27
+      },
+      {
+        key: "footing",
+        label: "Rectangular footings",
+        entryLabel: "Footing entry",
+        listId: "footing-entries",
+        dimensions: [
+          { key: "length", name: "footing-length", label: "Length", unit: "ft" },
+          { key: "width", name: "footing-width", label: "Width", unit: "ft" },
+          { key: "depth", name: "footing-depth", label: "Depth", unit: "in" }
+        ],
+        quantityName: "footing-quantity",
+        calculateItemVolume: ({ length, width, depth }) =>
+          length * width * (depth / 12) / 27
+      },
+      {
+        key: "column",
+        label: "Cylindrical columns",
+        entryLabel: "Column entry",
+        listId: "column-entries",
+        dimensions: [
+          { key: "diameter", name: "column-diameter", label: "Diameter", unit: "in" },
+          { key: "height", name: "column-height", label: "Height", unit: "ft" }
+        ],
+        quantityName: "column-quantity",
+        calculateItemVolume: ({ diameter, height }) =>
+          Math.PI * (diameter / 24) ** 2 * height / 27
+      }
+    ];
+
+    const volumeFormatter = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    const volumeResults = document.getElementById("volume-results");
+    const baseVolumeOutput = document.getElementById("base-volume-output");
+    const wasteOutput = document.getElementById("waste-output");
+    const orderVolumeOutput = document.getElementById("order-volume-output");
+    const truckCapacityOutput = document.getElementById("truck-capacity-output");
+    const truckloadsOutput = document.getElementById("truckloads-output");
+    const calculationStatus = document.getElementById("calculation-status");
+    const truckloadFormatter = new Intl.NumberFormat("en-US", {
+      maximumFractionDigits: 0
+    });
+    let hasAttemptedCalculation = false;
+    let fieldErrorSequence = 0;
+
     function updateEmptyState(list) {
       const emptyState = list.querySelector(".empty-state");
       const hasEntries = list.querySelector(".concrete-entry") !== null;
       emptyState.hidden = hasEntries;
     }
 
+    function formatVolume(volume) {
+      return `${volumeFormatter.format(volume)} yd³`;
+    }
+
+    function createSummaryRow(label, value, className = "summary-row") {
+      const row = document.createElement("div");
+      row.className = className;
+
+      const rowLabel = document.createElement("span");
+      rowLabel.textContent = label;
+
+      const output = document.createElement("output");
+      output.textContent = value;
+
+      row.append(rowLabel, output);
+      return row;
+    }
+
+    function renderPlaceholderVolumes() {
+      const fragment = document.createDocumentFragment();
+
+      shapeDefinitions.forEach((shape) => {
+        fragment.append(createSummaryRow(shape.label, "— yd³"));
+      });
+
+      volumeResults.replaceChildren(fragment);
+      baseVolumeOutput.textContent = "— yd³";
+      wasteOutput.textContent = "— % · — yd³";
+      orderVolumeOutput.textContent = "— yd³";
+      truckCapacityOutput.textContent = "— yd³ / truckload";
+      truckloadsOutput.textContent = "— truckloads";
+    }
+
+    function clearFieldError(input) {
+      const field = input.closest(".field");
+      const message = field.querySelector(".field-error");
+      if (message) {
+        message.remove();
+      }
+
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    }
+
+    function clearAllFieldErrors() {
+      document.querySelectorAll("input[aria-invalid='true']")
+        .forEach(clearFieldError);
+    }
+
+    function showFieldError(input, messageText) {
+      clearFieldError(input);
+
+      const message = document.createElement("span");
+      message.className = "field-error";
+      message.id = `field-error-${++fieldErrorSequence}`;
+      message.textContent = messageText;
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", message.id);
+      input.insertAdjacentElement("afterend", message);
+    }
+
+    function readPositiveNumber(entry, fieldDefinition, isQuantity = false) {
+      const input = entry.querySelector(`[name="${fieldDefinition.name}"]`);
+      const rawValue = input.value.trim();
+
+      if (rawValue === "") {
+        showFieldError(
+          input,
+          isQuantity
+            ? "Enter the required quantity."
+            : `Enter the required ${fieldDefinition.label.toLowerCase()} in ${fieldDefinition.unit}.`
+        );
+        return null;
+      }
+
+      const value = input.valueAsNumber;
+      if (!Number.isFinite(value) || value <= 0) {
+        showFieldError(
+          input,
+          isQuantity
+            ? "Enter a finite whole number of items greater than zero."
+            : `Enter a finite value greater than zero ${fieldDefinition.unit}.`
+        );
+        return null;
+      }
+
+      if (isQuantity && !Number.isSafeInteger(value)) {
+        showFieldError(input, "Enter a positive whole number of items within the supported numeric range.");
+        return null;
+      }
+
+      return value;
+    }
+
+    function readSettingNumber(name, label, unit, allowZero) {
+      const input = document.querySelector(`[name="${name}"]`);
+      const rawValue = input.value.trim();
+
+      if (rawValue === "") {
+        showFieldError(input, `Enter the required ${label.toLowerCase()} in ${unit}.`);
+        return null;
+      }
+
+      const value = input.valueAsNumber;
+      if (!Number.isFinite(value) || (allowZero ? value < 0 : value <= 0)) {
+        showFieldError(
+          input,
+          allowZero
+            ? `Enter a finite value greater than or equal to zero ${unit}.`
+            : `Enter a finite value greater than zero ${unit}.`
+        );
+        return null;
+      }
+
+      return value;
+    }
+
+    function validateAndCalculateVolumes() {
+      const result = {
+        entryCount: 0,
+        isValid: true,
+        baseVolume: 0,
+        shapes: []
+      };
+
+      shapeDefinitions.forEach((shape) => {
+        const list = document.getElementById(shape.listId);
+        const entries = Array.from(list.querySelectorAll(".concrete-entry"));
+        const shapeResult = { ...shape, entries: [], volume: 0 };
+        result.entryCount += entries.length;
+
+        entries.forEach((entry) => {
+          const values = {};
+          let entryIsValid = true;
+
+          shape.dimensions.forEach((dimension) => {
+            const value = readPositiveNumber(entry, dimension);
+            if (value === null) {
+              entryIsValid = false;
+            } else {
+              values[dimension.key] = value;
+            }
+          });
+
+          const quantity = readPositiveNumber(entry, {
+            name: shape.quantityName,
+            label: "Quantity"
+          }, true);
+          if (quantity === null) {
+            entryIsValid = false;
+          }
+
+          if (!entryIsValid) {
+            result.isValid = false;
+            return;
+          }
+
+          const itemVolume = shape.calculateItemVolume(values);
+          const subtotal = itemVolume * quantity;
+          if (
+            !Number.isFinite(itemVolume) ||
+            itemVolume <= 0 ||
+            !Number.isFinite(subtotal) ||
+            subtotal <= 0
+          ) {
+            const firstDimension = entry.querySelector(
+              `[name="${shape.dimensions[0].name}"]`
+            );
+            showFieldError(firstDimension, "These dimensions exceed the supported numeric range.");
+            result.isValid = false;
+            return;
+          }
+
+          const newBaseVolume = result.baseVolume + subtotal;
+          if (!Number.isFinite(newBaseVolume)) {
+            const firstDimension = entry.querySelector(
+              `[name="${shape.dimensions[0].name}"]`
+            );
+            showFieldError(firstDimension, "The combined base volume exceeds the supported numeric range.");
+            result.isValid = false;
+            return;
+          }
+
+          const nameInput = entry.querySelector(`[name="${shape.key}-name"]`);
+          const name = nameInput.value.trim() || shape.entryLabel;
+          const volumeEntry = { name, itemVolume, quantity, subtotal };
+          shapeResult.entries.push(volumeEntry);
+          shapeResult.volume += subtotal;
+          result.baseVolume = newBaseVolume;
+        });
+
+        if (shapeResult.entries.length > 0) {
+          result.shapes.push(shapeResult);
+        }
+      });
+
+      if (result.entryCount === 0) {
+        result.isValid = false;
+      }
+
+      return result;
+    }
+
+    function renderVolumeResults(result) {
+      const fragment = document.createDocumentFragment();
+
+      result.shapes.forEach((shape) => {
+        const group = document.createElement("section");
+        group.className = "shape-volume-group";
+
+        group.append(
+          createSummaryRow(shape.label, formatVolume(shape.volume), "summary-row shape-volume-heading")
+        );
+
+        shape.entries.forEach((entry) => {
+          const entryResult = document.createElement("article");
+          entryResult.className = "entry-volume-result";
+
+          const entryName = document.createElement("p");
+          const itemLabel = entry.quantity === 1 ? "item" : "items";
+          entryName.className = "entry-volume-name";
+          entryName.textContent = `${entry.name} · Quantity ${entry.quantity} ${itemLabel}`;
+
+          entryResult.append(
+            entryName,
+            createSummaryRow("Volume per item", formatVolume(entry.itemVolume)),
+            createSummaryRow("Quantity subtotal", formatVolume(entry.subtotal))
+          );
+          group.append(entryResult);
+        });
+
+        fragment.append(group);
+      });
+
+      volumeResults.replaceChildren(fragment);
+      baseVolumeOutput.textContent = formatVolume(result.baseVolume);
+    }
+
+    function renderWasteTruckResults(wasteVolume, orderVolume, truckloads) {
+      const wasteInput = document.querySelector('[name="waste"]');
+      const truckCapacityInput = document.querySelector('[name="truck-capacity"]');
+
+      wasteOutput.textContent = `${wasteInput.value}% · ${formatVolume(wasteVolume)}`;
+      orderVolumeOutput.textContent = formatVolume(orderVolume);
+      truckCapacityOutput.textContent = `${truckCapacityInput.value} yd³ / truckload`;
+      const truckloadLabel = truckloads === 1 ? "truckload" : "truckloads";
+      truckloadsOutput.textContent = `${truckloadFormatter.format(truckloads)} ${truckloadLabel}`;
+    }
+
+    function calculateTruckloads(orderVolume, truckCapacity) {
+      const ratio = orderVolume / truckCapacity;
+      if (!Number.isFinite(ratio)) {
+        return null;
+      }
+
+      const truckloads = Math.max(1, Math.ceil(ratio));
+
+      return Number.isSafeInteger(truckloads) && truckloads > 0
+        ? truckloads
+        : null;
+    }
+
+    function invalidateCalculation() {
+      if (!hasAttemptedCalculation) {
+        return;
+      }
+
+      renderPlaceholderVolumes();
+      calculationStatus.textContent = "Inputs changed. Calculate again to refresh estimate results.";
+    }
+
+    function calculateEstimate() {
+      hasAttemptedCalculation = true;
+      clearAllFieldErrors();
+      renderPlaceholderVolumes();
+
+      const result = validateAndCalculateVolumes();
+      const wastePercentage = readSettingNumber("waste", "Waste allowance", "%", true);
+      const truckCapacity = readSettingNumber(
+        "truck-capacity",
+        "Truck capacity",
+        "yd³ / truckload",
+        false
+      );
+
+      if (result.entryCount === 0) {
+        calculationStatus.textContent = "Add at least one concrete item before calculating.";
+        return;
+      }
+
+      if (!result.isValid || wastePercentage === null || truckCapacity === null) {
+        calculationStatus.textContent = "No estimate results shown. Correct the highlighted dimensions, quantities, and estimate settings, then calculate again.";
+        return;
+      }
+
+      const wasteVolume = result.baseVolume * (wastePercentage / 100);
+      const orderVolume = result.baseVolume + wasteVolume;
+      if (!Number.isFinite(wasteVolume) || !Number.isFinite(orderVolume)) {
+        showFieldError(
+          document.querySelector('[name="waste"]'),
+          "This waste allowance exceeds the supported numeric range."
+        );
+        calculationStatus.textContent = "No estimate results shown. Reduce the waste allowance and calculate again.";
+        return;
+      }
+
+      const truckloads = calculateTruckloads(orderVolume, truckCapacity);
+      if (truckloads === null) {
+        showFieldError(
+          document.querySelector('[name="truck-capacity"]'),
+          "This estimate exceeds the supported truckload count."
+        );
+        calculationStatus.textContent = "No estimate results shown. Increase truck capacity and calculate again.";
+        return;
+      }
+
+      renderVolumeResults(result);
+      renderWasteTruckResults(wasteVolume, orderVolume, truckloads);
+      calculationStatus.textContent = "Base volume, waste, and truckloads calculated. Cost results remain placeholders.";
+    }
+
+    document.addEventListener("input", (event) => {
+      const input = event.target;
+      if (
+        !(input instanceof HTMLInputElement) ||
+        (!input.closest(".concrete-entry") && !input.closest(".settings-content"))
+      ) {
+        return;
+      }
+
+      clearFieldError(input);
+      invalidateCalculation();
+    });
+
     document.addEventListener("click", (event) => {
       const addButton = event.target.closest("[data-add]");
       if (addButton) {
+        invalidateCalculation();
         const shape = addButton.dataset.add;
         const list = document.getElementById(`${shape}-entries`);
         const template = document.getElementById(`${shape}-template`);
@@ -1202,11 +1703,18 @@
         return;
       }
 
+      const calculateButton = event.target.closest("#calculate-button");
+      if (calculateButton) {
+        calculateEstimate();
+        return;
+      }
+
       const removeButton = event.target.closest("[data-remove]");
       if (!removeButton) {
         return;
       }
 
+      invalidateCalculation();
       const entry = removeButton.closest(".concrete-entry");
       const list = entry.parentElement;
       const shape = removeButton.closest("[data-shape]").dataset.shape;
@@ -1228,6 +1736,7 @@
     });
 
     document.querySelectorAll(".entry-list").forEach(updateEmptyState);
+    renderPlaceholderVolumes();
   </script>
 </body>
 </html>
