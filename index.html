@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <title>Concrete Estimator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2923;
+      --muted: #68746d;
+      --line: #e2e5df;
+      --paper: #fffefa;
+      --canvas: #f3f2ec;
+      --forest: #20342b;
+      --forest-light: #314a3c;
+      --orange: #e97837;
+      --orange-dark: #bc5425;
+      --sage: #edf1e9;
+      --shadow: 0 16px 42px rgba(34, 46, 38, .07);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 86% 0%, rgba(226, 232, 220, .8), transparent 34rem),
+        var(--canvas);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(233, 120, 55, .55);
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      color: #fff;
+      background: var(--forest);
+    }
+
+    .header-inner,
+    main,
+    .footer-inner {
+      width: min(1160px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 74px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 10px;
+      color: #fff;
+      background: var(--orange);
+    }
+
+    .brand-mark svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .header-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #d3ddd4;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .header-note::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e9a16f;
+      content: "";
+    }
+
+    main {
+      padding-block: 48px 80px;
+    }
+
+    .intro {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--orange-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin-bottom: 12px;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 740;
+      letter-spacing: -.055em;
+      line-height: 1.03;
+    }
+
+    .intro-copy {
+      max-width: 580px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .intro-stamp {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 15px;
+      border: 1px solid #dfe4dc;
+      border-radius: 12px;
+      color: var(--forest-light);
+      background: rgba(255, 254, 250, .75);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .intro-stamp svg {
+      width: 18px;
+      height: 18px;
+      color: var(--orange-dark);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      align-items: start;
+      gap: 24px;
+    }
+
+    .primary-column {
+      display: grid;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid #e7e8e2;
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 23px 24px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--orange-dark);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .panel-heading h2 {
+      margin-bottom: 4px;
+      font-size: 20px;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    .panel-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .required-note {
+      flex: 0 0 auto;
+      padding-top: 17px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .required-mark {
+      color: var(--orange-dark);
+      font-weight: 800;
+    }
+
+    .shape-card {
+      padding: 19px 24px 20px;
+    }
+
+    .shape-card + .shape-card {
+      border-top: 1px solid var(--line);
+    }
+
+    .shape-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+
+    .shape-icon {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #e5e9e1;
+      border-radius: 10px;
+      color: var(--forest-light);
+      background: var(--sage);
+    }
+
+    .shape-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .shape-heading h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -.015em;
+    }
+
+    .shape-heading p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .entry-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .concrete-entry {
+      padding: 15px;
+      border: 1px solid #e8e9e3;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .entry-type {
+      color: #768078;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .remove-button {
+      padding: 4px 7px;
+      border: 0;
+      border-radius: 6px;
+      color: #79827b;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .remove-button:hover {
+      color: #a43e2d;
+      background: #fbefeb;
+    }
+
+    .entry-fields {
+      display: grid;
+      grid-template-columns: minmax(115px, 1.3fr) repeat(3, minmax(90px, 1fr));
+      align-items: end;
+      gap: 12px;
+    }
+
+    .entry-fields.column-fields {
+      grid-template-columns: minmax(115px, 1.3fr) repeat(2, minmax(90px, 1fr)) minmax(90px, .75fr);
+    }
+
+    .field {
+      display: block;
+      min-width: 0;
+      color: #4a574f;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .field input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: 40px;
+      margin-top: 6px;
+      padding: 0 11px;
+      border: 1px solid #dfe3dd;
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .field input::placeholder {
+      color: #b1b8b2;
+    }
+
+    .field input:hover {
+      border-color: #bfc9bf;
+    }
+
+    .field input:focus {
+      border-color: var(--orange);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(233, 120, 55, .13);
+    }
+
+    input[type="number"] {
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+
+    .entry-actions {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 12px;
+    }
+
+    .add-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: 7px;
+      color: var(--forest-light);
+      background: #f0f3ee;
+      font-size: 12px;
+      font-weight: 750;
+      transition: color .15s ease, background .15s ease;
+    }
+
+    .add-button:hover {
+      color: #fff;
+      background: var(--forest-light);
+    }
+
+    .add-button svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .empty-state {
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px dashed #dce1d9;
+      border-radius: 9px;
+      color: var(--muted);
+      background: #fafbf8;
+      font-size: 12px;
+    }
+
+    .settings-content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 22px 24px 24px;
+    }
+
+    .settings-content .field input {
+      height: 44px;
+    }
+
+    .field-hint {
+      display: block;
+      margin-top: 6px;
+      color: #89928a;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .aside-column {
+      display: grid;
+      gap: 18px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .summary-card {
+      overflow: hidden;
+      border: 1px solid #293d32;
+      border-radius: 16px;
+      color: #fff;
+      background: var(--forest);
+      box-shadow: 0 18px 44px rgba(26, 42, 33, .17);
+    }
+
+    .summary-head {
+      padding: 23px 22px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .summary-head .section-kicker {
+      color: #f1a370;
+    }
+
+    .summary-head h2 {
+      margin: 0 0 5px;
+      font-size: 20px;
+      letter-spacing: -.035em;
+    }
+
+    .summary-head p {
+      margin: 0;
+      color: #becbc0;
+      font-size: 12px;
+    }
+
+    .summary-body {
+      padding: 18px 22px 21px;
+    }
+
+    .summary-label {
+      margin: 0 0 11px;
+      color: #b9c9bc;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .quantity-list {
+      display: grid;
+      gap: 9px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid rgba(255, 255, 255, .13);
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      color: #d4ded5;
+      font-size: 12px;
+    }
+
+    .summary-row output {
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .volume-group {
+      display: grid;
+      gap: 10px;
+      padding-block: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, .13);
+    }
+
+    .volume-group .summary-row:first-child {
+      color: #fff;
+      font-weight: 750;
+    }
+
+    .volume-group .summary-row:first-child output {
+      font-size: 15px;
+    }
+
+    .truckload-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 17px;
+      padding: 13px 14px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .truckload-tile span:first-child {
+      color: #d1dbd2;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .truckload-tile output {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .delivery-note {
+      margin: 10px 0 0;
+      color: #aebdb1;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .cost-list {
+      display: grid;
+      gap: 10px;
+      padding-top: 17px;
+    }
+
+    .cost-list .summary-row output {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cost-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, .16);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .cost-total output {
+      color: #f7a16d;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+    }
+
+    .summary-action {
+      width: 100%;
+      min-height: 46px;
+      margin-top: 19px;
+      border: 0;
+      border-radius: 9px;
+      color: #8b8e86;
+      background: #d9ddd5;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .calculation-status {
+      margin: 10px 0 0;
+      color: #bac8bc;
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .assumption-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid #e2e6df;
+      border-radius: 13px;
+      background: rgba(255, 254, 250, .72);
+    }
+
+    .assumption-icon {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 8px;
+      color: #7b573b;
+      background: #f4e8d9;
+    }
+
+    .assumption-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .assumption-card h3 {
+      margin: 1px 0 4px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .assumption-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .site-footer {
+      border-top: 1px solid #e0e2db;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 18px 26px;
+      color: #778078;
+      font-size: 11px;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    @media (max-width: 930px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 18px;
+      }
+
+      .header-inner,
+      main,
+      .footer-inner {
+        width: min(100% - 36px, 760px);
+      }
+
+      .entry-fields,
+      .entry-fields.column-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field-name {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner,
+      main,
+      .footer-inner {
+        width: min(100% - 32px, 560px);
+      }
+
+      .header-inner {
+        min-height: 64px;
+      }
+
+      .header-note {
+        font-size: 9px;
+        letter-spacing: .08em;
+      }
+
+      main {
+        padding-block: 34px 52px;
+      }
+
+      .intro {
+        display: block;
+        margin-bottom: 24px;
+      }
+
+      .intro-stamp {
+        display: inline-flex;
+        margin-top: 18px;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .aside-column {
+        position: static;
+      }
+
+      .panel-heading {
+        padding: 20px;
+      }
+
+      .shape-card {
+        padding: 18px 20px;
+      }
+
+      .settings-content {
+        padding: 20px;
+      }
+
+      .summary-head,
+      .summary-body {
+        padding-inline: 20px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .header-inner,
+      main,
+      .footer-inner {
+        width: calc(100% - 24px);
+      }
+
+      .brand {
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .header-note {
+        max-width: 118px;
+        line-height: 1.35;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      .intro-copy {
+        font-size: 14px;
+      }
+
+      .panel-heading {
+        display: block;
+      }
+
+      .required-note {
+        display: block;
+        padding-top: 10px;
+      }
+
+      .entry-fields,
+      .entry-fields.column-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px 9px;
+      }
+
+      .field-name {
+        grid-column: 1 / -1;
+      }
+
+      .settings-content {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Concrete Estimator home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="m4.5 8.7 7.5 4.2 7.5-4.2M12 13v6.5M8 6.3l8 4.6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Concrete Estimator</span>
+      </a>
+      <span class="header-note">Preliminary project estimate</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Plan the pour</p>
+        <h1 id="page-title">A clearer start to your concrete estimate.</h1>
+        <p class="intro-copy">Add the concrete elements in your project and enter your estimating assumptions. Your project summary is ready for the next step.</p>
+      </div>
+      <div class="intro-stamp">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 19.5h16M6.5 16V9.5h11V16M9 9.5V6h6v3.5M9 12.5h6M9 15h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>US customary units</span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="primary-column">
+        <section class="panel" aria-labelledby="items-title">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">01 / Project inputs</span>
+              <h2 id="items-title">Concrete items</h2>
+              <p>Add each type of concrete element in your project.</p>
+            </div>
+            <span class="required-note"><span class="required-mark" aria-hidden="true">*</span> Required fields</span>
+          </div>
+
+          <section class="shape-card" aria-labelledby="slabs-title" data-shape="slab">
+            <div class="shape-heading">
+              <span class="shape-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="m3.5 8 8.5-4.5L20.5 8 12 12.5 3.5 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M3.5 8v7.5L12 20l8.5-4.5V8M12 12.5V20" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <h3 id="slabs-title">Slabs</h3>
+                <p>Rectangular slab dimensions</p>
+              </div>
+            </div>
+            <div class="entry-list" id="slab-entries" aria-live="polite" aria-relevant="additions removals">
+              <article class="concrete-entry" aria-label="Slab entry">
+                <div class="entry-top">
+                  <span class="entry-type">Slab dimensions</span>
+                  <button class="remove-button" type="button" data-remove aria-label="Remove slab entry">Remove</button>
+                </div>
+                <div class="entry-fields">
+                  <label class="field field-name">Name <span>(optional)</span>
+                    <input type="text" name="slab-name" placeholder="e.g. Patio slab">
+                  </label>
+                  <label class="field">Length <span class="required-mark" aria-hidden="true">*</span> (ft)
+                    <input type="number" name="slab-length" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 12">
+                  </label>
+                  <label class="field">Width <span class="required-mark" aria-hidden="true">*</span> (ft)
+                    <input type="number" name="slab-width" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 10">
+                  </label>
+                  <label class="field">Thickness <span class="required-mark" aria-hidden="true">*</span> (in)
+                    <input type="number" name="slab-thickness" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 6">
+                  </label>
+                  <label class="field">Quantity <span class="required-mark" aria-hidden="true">*</span> (items)
+                    <input type="number" name="slab-quantity" min="1" step="1" inputmode="numeric" aria-required="true" placeholder="e.g. 1">
+                  </label>
+                </div>
+              </article>
+              <p class="empty-state" hidden>No slabs added. Use “Add slab” to add one.</p>
+            </div>
+            <div class="entry-actions">
+              <button class="add-button" type="button" data-add="slab" aria-controls="slab-entries">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Add slab
+              </button>
+            </div>
+          </section>
+
+          <section class="shape-card" aria-labelledby="footings-title" data-shape="footing">
+            <div class="shape-heading">
+              <span class="shape-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="m4 8 8-4 8 4-8 4-8-4ZM6 10v7l6 3 6-3v-7M12 12v8M4 8v7l2 1" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <h3 id="footings-title">Rectangular footings</h3>
+                <p>Length, width, and depth</p>
+              </div>
+            </div>
+            <div class="entry-list" id="footing-entries" aria-live="polite" aria-relevant="additions removals">
+              <article class="concrete-entry" aria-label="Footing entry">
+                <div class="entry-top">
+                  <span class="entry-type">Footing dimensions</span>
+                  <button class="remove-button" type="button" data-remove aria-label="Remove footing entry">Remove</button>
+                </div>
+                <div class="entry-fields">
+                  <label class="field field-name">Name <span>(optional)</span>
+                    <input type="text" name="footing-name" placeholder="e.g. North footing">
+                  </label>
+                  <label class="field">Length <span class="required-mark" aria-hidden="true">*</span> (ft)
+                    <input type="number" name="footing-length" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 3">
+                  </label>
+                  <label class="field">Width <span class="required-mark" aria-hidden="true">*</span> (ft)
+                    <input type="number" name="footing-width" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 2">
+                  </label>
+                  <label class="field">Depth <span class="required-mark" aria-hidden="true">*</span> (in)
+                    <input type="number" name="footing-depth" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 12">
+                  </label>
+                  <label class="field">Quantity <span class="required-mark" aria-hidden="true">*</span> (items)
+                    <input type="number" name="footing-quantity" min="1" step="1" inputmode="numeric" aria-required="true" placeholder="e.g. 1">
+                  </label>
+                </div>
+              </article>
+              <p class="empty-state" hidden>No footings added. Use “Add footing” to add one.</p>
+            </div>
+            <div class="entry-actions">
+              <button class="add-button" type="button" data-add="footing" aria-controls="footing-entries">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Add footing
+              </button>
+            </div>
+          </section>
+
+          <section class="shape-card" aria-labelledby="columns-title" data-shape="column">
+            <div class="shape-heading">
+              <span class="shape-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <ellipse cx="12" cy="6" rx="5.5" ry="2.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M6.5 6v12c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V6M6.5 18c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </span>
+              <div>
+                <h3 id="columns-title">Cylindrical columns</h3>
+                <p>Diameter and height</p>
+              </div>
+            </div>
+            <div class="entry-list" id="column-entries" aria-live="polite" aria-relevant="additions removals">
+              <article class="concrete-entry" aria-label="Column entry">
+                <div class="entry-top">
+                  <span class="entry-type">Column dimensions</span>
+                  <button class="remove-button" type="button" data-remove aria-label="Remove column entry">Remove</button>
+                </div>
+                <div class="entry-fields column-fields">
+                  <label class="field field-name">Name <span>(optional)</span>
+                    <input type="text" name="column-name" placeholder="e.g. Entry column">
+                  </label>
+                  <label class="field">Diameter <span class="required-mark" aria-hidden="true">*</span> (in)
+                    <input type="number" name="column-diameter" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 24">
+                  </label>
+                  <label class="field">Height <span class="required-mark" aria-hidden="true">*</span> (ft)
+                    <input type="number" name="column-height" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 10">
+                  </label>
+                  <label class="field">Quantity <span class="required-mark" aria-hidden="true">*</span> (items)
+                    <input type="number" name="column-quantity" min="1" step="1" inputmode="numeric" aria-required="true" placeholder="e.g. 1">
+                  </label>
+                </div>
+              </article>
+              <p class="empty-state" hidden>No columns added. Use “Add column” to add one.</p>
+            </div>
+            <div class="entry-actions">
+              <button class="add-button" type="button" data-add="column" aria-controls="column-entries">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Add column
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel" aria-labelledby="settings-title">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">02 / Estimate settings</span>
+              <h2 id="settings-title">Your project assumptions</h2>
+              <p>Enter the rates and allowances for this estimate.</p>
+            </div>
+          </div>
+          <div class="settings-content">
+            <label class="field">Waste allowance <span class="required-mark" aria-hidden="true">*</span> (%)
+              <input type="number" name="waste" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="Enter percentage">
+              <span class="field-hint">Added to the concrete order volume</span>
+            </label>
+            <label class="field">Truck capacity <span class="required-mark" aria-hidden="true">*</span> (yd³ / truckload)
+              <input type="number" name="truck-capacity" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="Enter capacity">
+              <span class="field-hint">Concrete volume per truckload</span>
+            </label>
+            <label class="field">Material rate <span class="required-mark" aria-hidden="true">*</span> (USD / yd³)
+              <input type="number" name="material-rate" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="Enter rate">
+              <span class="field-hint">Concrete material cost per cubic yard</span>
+            </label>
+            <label class="field">Labor rate <span class="required-mark" aria-hidden="true">*</span> (USD / yd³)
+              <input type="number" name="labor-rate" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="Enter rate">
+              <span class="field-hint">Concrete placement cost per cubic yard</span>
+            </label>
+            <label class="field">Delivery charge <span class="required-mark" aria-hidden="true">*</span> (USD / truckload)
+              <input type="number" name="delivery-charge" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="Enter charge">
+              <span class="field-hint">Charge for each truckload</span>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <aside class="aside-column" aria-label="Estimate summary">
+        <section class="summary-card" aria-labelledby="summary-title">
+          <div class="summary-head">
+            <span class="section-kicker">03 / Estimate summary</span>
+            <h2 id="summary-title">Project estimate</h2>
+            <p>Your calculated quantities and costs will appear here.</p>
+          </div>
+          <div class="summary-body">
+            <p class="summary-label">Concrete by shape</p>
+            <div class="quantity-list">
+              <div class="summary-row"><span>Slabs</span><output>— yd³</output></div>
+              <div class="summary-row"><span>Rectangular footings</span><output>— yd³</output></div>
+              <div class="summary-row"><span>Cylindrical columns</span><output>— yd³</output></div>
+            </div>
+            <div class="volume-group">
+              <div class="summary-row"><span>Base volume</span><output>— yd³</output></div>
+              <div class="summary-row"><span>Waste allowance</span><output>— % · — yd³</output></div>
+              <div class="summary-row"><span>Adjusted order</span><output>— yd³</output></div>
+            </div>
+            <div class="truckload-tile">
+              <span>Estimated truckloads</span>
+              <output>— truckloads</output>
+            </div>
+            <p class="delivery-note">Delivery-load estimate; not a count of distinct physical vehicles.</p>
+            <div class="cost-list" aria-label="Estimated cost breakdown">
+              <div class="summary-row"><span>Material</span><output>$— USD</output></div>
+              <div class="summary-row"><span>Labor</span><output>$— USD</output></div>
+              <div class="summary-row"><span>Delivery</span><output>$— USD</output></div>
+              <div class="cost-total"><span>Total estimate</span><output>$— USD</output></div>
+            </div>
+            <button class="summary-action" type="button" disabled aria-describedby="calculation-status">Calculate estimate</button>
+            <p class="calculation-status" id="calculation-status">Calculation functionality is not implemented yet.</p>
+          </div>
+        </section>
+
+        <aside class="assumption-card" aria-label="Estimate reminder">
+          <span class="assumption-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 18 17H2l8-14.5ZM10 7v4.5M10 14.3v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3>Preliminary estimate</h3>
+            <p>Use your supplier’s current rates and confirm quantities before placing an order.</p>
+          </div>
+        </aside>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Concrete Estimator <span aria-hidden="true">·</span> Project planning interface</p>
+      <p>Dimensions in US customary units</p>
+    </div>
+  </footer>
+
+  <template id="slab-template">
+    <article class="concrete-entry" aria-label="Slab entry">
+      <div class="entry-top">
+        <span class="entry-type">Slab dimensions</span>
+        <button class="remove-button" type="button" data-remove aria-label="Remove slab entry">Remove</button>
+      </div>
+      <div class="entry-fields">
+        <label class="field field-name">Name <span>(optional)</span>
+          <input type="text" name="slab-name" placeholder="e.g. Patio slab">
+        </label>
+        <label class="field">Length <span class="required-mark" aria-hidden="true">*</span> (ft)
+          <input type="number" name="slab-length" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 12">
+        </label>
+        <label class="field">Width <span class="required-mark" aria-hidden="true">*</span> (ft)
+          <input type="number" name="slab-width" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 10">
+        </label>
+        <label class="field">Thickness <span class="required-mark" aria-hidden="true">*</span> (in)
+          <input type="number" name="slab-thickness" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 6">
+        </label>
+        <label class="field">Quantity <span class="required-mark" aria-hidden="true">*</span> (items)
+          <input type="number" name="slab-quantity" min="1" step="1" inputmode="numeric" aria-required="true" placeholder="e.g. 1">
+        </label>
+      </div>
+    </article>
+  </template>
+
+  <template id="footing-template">
+    <article class="concrete-entry" aria-label="Footing entry">
+      <div class="entry-top">
+        <span class="entry-type">Footing dimensions</span>
+        <button class="remove-button" type="button" data-remove aria-label="Remove footing entry">Remove</button>
+      </div>
+      <div class="entry-fields">
+        <label class="field field-name">Name <span>(optional)</span>
+          <input type="text" name="footing-name" placeholder="e.g. North footing">
+        </label>
+        <label class="field">Length <span class="required-mark" aria-hidden="true">*</span> (ft)
+          <input type="number" name="footing-length" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 3">
+        </label>
+        <label class="field">Width <span class="required-mark" aria-hidden="true">*</span> (ft)
+          <input type="number" name="footing-width" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 2">
+        </label>
+        <label class="field">Depth <span class="required-mark" aria-hidden="true">*</span> (in)
+          <input type="number" name="footing-depth" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 12">
+        </label>
+        <label class="field">Quantity <span class="required-mark" aria-hidden="true">*</span> (items)
+          <input type="number" name="footing-quantity" min="1" step="1" inputmode="numeric" aria-required="true" placeholder="e.g. 1">
+        </label>
+      </div>
+    </article>
+  </template>
+
+  <template id="column-template">
+    <article class="concrete-entry" aria-label="Column entry">
+      <div class="entry-top">
+        <span class="entry-type">Column dimensions</span>
+        <button class="remove-button" type="button" data-remove aria-label="Remove column entry">Remove</button>
+      </div>
+      <div class="entry-fields column-fields">
+        <label class="field field-name">Name <span>(optional)</span>
+          <input type="text" name="column-name" placeholder="e.g. Entry column">
+        </label>
+        <label class="field">Diameter <span class="required-mark" aria-hidden="true">*</span> (in)
+          <input type="number" name="column-diameter" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 24">
+        </label>
+        <label class="field">Height <span class="required-mark" aria-hidden="true">*</span> (ft)
+          <input type="number" name="column-height" min="0" step="any" inputmode="decimal" aria-required="true" placeholder="e.g. 10">
+        </label>
+        <label class="field">Quantity <span class="required-mark" aria-hidden="true">*</span> (items)
+          <input type="number" name="column-quantity" min="1" step="1" inputmode="numeric" aria-required="true" placeholder="e.g. 1">
+        </label>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    function updateEmptyState(list) {
+      const emptyState = list.querySelector(".empty-state");
+      const hasEntries = list.querySelector(".concrete-entry") !== null;
+      emptyState.hidden = hasEntries;
+    }
+
+    document.addEventListener("click", (event) => {
+      const addButton = event.target.closest("[data-add]");
+      if (addButton) {
+        const shape = addButton.dataset.add;
+        const list = document.getElementById(`${shape}-entries`);
+        const template = document.getElementById(`${shape}-template`);
+        const entry = template.content.firstElementChild.cloneNode(true);
+        list.insertBefore(entry, list.querySelector(".empty-state"));
+        updateEmptyState(list);
+        entry.querySelector("input").focus();
+        return;
+      }
+
+      const removeButton = event.target.closest("[data-remove]");
+      if (!removeButton) {
+        return;
+      }
+
+      const entry = removeButton.closest(".concrete-entry");
+      const list = entry.parentElement;
+      const shape = removeButton.closest("[data-shape]").dataset.shape;
+      const entries = Array.from(list.querySelectorAll(".concrete-entry"));
+      const entryIndex = entries.indexOf(entry);
+      const remainingEntries = entries.filter((candidate) => candidate !== entry);
+      const focusTarget = remainingEntries.length
+        ? remainingEntries[Math.min(entryIndex, remainingEntries.length - 1)]
+        : null;
+
+      entry.remove();
+      updateEmptyState(list);
+
+      if (focusTarget) {
+        focusTarget.querySelector("[data-remove]").focus();
+      } else {
+        document.querySelector(`[data-add="${shape}"]`).focus();
+      }
+    });
+
+    document.querySelectorAll(".entry-list").forEach(updateEmptyState);
+  </script>
+</body>
+</html>
