@@ -368,3 +368,139 @@
   - Full mobile interaction, tablet testing, browser automation, and screen-reader testing remain unverified. The Stage 7 one-cent rounding-policy decision and cost-overflow limitation remain pending or documented.
   - All seven specification cases were not independently retested in Chrome during this Stage 8 prompt.
 - **Worked:** Yes for available static and independent regression checks. Full browser automation and actual screen-reader testing remain unavailable or unperformed.
+
+## Entry - 2026-12-07 00:02:16 -07:00
+
+- **Date and time:** 2026-12-07 00:02:16.152 -07:00
+- **Complete verbatim user prompt:**
+
+  > Read AGENTS.md, spec.md, README.md, index.html, and my individual prompt log.
+  >
+  > Prepare my dallin-documentation branch for final integration into main.
+  >
+  > Fetch the latest remote changes and verify:
+  >
+  > - My Git identity is Dallin Tadje.
+  > - My local branch matches origin/dallin-documentation.
+  > - All completed Stage 1–7 contributions are preserved.
+  > - My Stage 8 appearance improvements are committed and pushed.
+  > - No teammate commits would be lost or overwritten.
+  > - Whether my branch can safely merge into origin/main.
+  > - Which files would change when my branch is merged into main.
+  > - Whether any merge conflicts or unexpected changes exist.
+  > Review the Git history and confirm that my two meaningful feature commits are attributed to my Git identity.
+  >
+  > Prepare instructions for creating a GitHub pull request from dallin-documentation into main.
+  >
+  > Record this entire prompt verbatim in my individual prompt log with the actual date and time, summary, files changed, and validation results.
+  >
+  > Do not merge, commit, push, deploy, or modify application files yet. Report all findings and remaining limitations.
+- **Summary of work performed:** Fetched the latest remote refs, verified Dallin's identity and branch synchronization, inspected branch history and merge ancestry, previewed merging `origin/dallin-documentation` into `origin/main`, identified changed files, confirmed Dallin's meaningful feature commits and authorship, and prepared GitHub pull-request instructions. No application file, merge, commit, push, or deployment was performed.
+- **Files changed:** `prompt-logs/Dallin Tadje.md`
+- **Verified findings:**
+  - Git identity is `Dallin Tadje` (`dtadje@byu.edu`).
+  - Local `dallin-documentation` matches `origin/dallin-documentation` at `04bd96d3ac9f6fbe3d85c1a0d19b6018cb3bf412`.
+  - Working tree is clean.
+  - `origin/main` is an ancestor of `origin/dallin-documentation`, so no teammate commit on `origin/main` is behind or missing from Dallin's branch.
+  - Stage 1–7 contributions are included in the branch ancestry through Cooper's and Jaxon's commits and Jaxon's Stage 7 log.
+  - Stage 8 commit `04bd96d3ac9f6fbe3d85c1a0d19b6018cb3bf412` is committed and matches the remote branch.
+  - Merge preview found no conflict markers or unresolved merge conflicts.
+  - Merging `origin/dallin-documentation` into `origin/main` would change three files: add `README.md`, modify `index.html`, and add `prompt-logs/Dallin Tadje.md`.
+- **Dallin feature commits:**
+  - `758ea8be25f8f630f840e95d67534ba05ac3beda` — `Add preliminary project README and individual development log` — author Dallin Tadje `<dtadje@byu.edu>`.
+  - `04bd96d3ac9f6fbe3d85c1a0d19b6018cb3bf412` — `Polish estimator appearance and responsive user experience` — author Dallin Tadje `<dtadje@byu.edu>`.
+- **Pull-request instructions:**
+  1. Open `https://github.com/CplBobWeir/concrete_estimator/compare/main...dallin-documentation`.
+  2. Confirm base `main` and compare `dallin-documentation`.
+  3. Create the pull request titled `Integrate Dallin Stage 8 appearance and documentation`.
+  4. Summarize preserved Cooper/Jaxon work, Stage 8 appearance changes, README addition, manual Chrome validation, and remaining unverified browser/screen-reader checks.
+  5. Request team review and wait for approval.
+  6. Merge the pull request using a normal merge or the repository's approved merge method after conflicts and validation are confirmed.
+- **Remaining limitations and cautions:**
+  - Full tablet testing, complete mobile interaction testing, browser automation, and actual screen-reader testing remain unverified.
+  - The staged branch's README describes cost calculations and cost validation as pending even though Stages 5–7 added them; before final integration, the team should decide whether README accuracy updates are required.
+  - GitHub PR permissions and repository settings were not changed or verified in this session.
+  - The merge preview is read-only; GitHub's UI should still display the final mergeability result before approval.
+- **Validation results:** `git fetch --prune origin` succeeded. Remote tips were read; local and `origin/dallin-documentation` both resolve to `04bd96d3ac9f6fbe3d85c1a0d19b6018cb3bf412`, and the working tree is clean. `origin/main` is an ancestor of Dallin's branch. Read-only merge preview showed no conflict markers. Final diff preview lists `README.md`, `index.html`, and `prompt-logs/Dallin Tadje.md`. No merge, commit, push, deployment, or application-file modification occurred.
+- **Worked:** Yes. The branch is synchronized and appears safely integrable into `main`, subject to GitHub PR review and the noted README/testing limitations.
+
+## Entry - 2026-12-07 00:28:21 -07:00
+
+- **Date and time:** 2026-12-07 00:28:21.042 -07:00
+- **Complete verbatim user prompt:**
+
+  > Read AGENTS.md, spec.md, README.md, index.html, and my individual prompt log.
+  >
+  > My Stage 8 pull request was approved and merged into main. GitHub Pages is now live at:
+  >
+  > [https://cplbobweir.github.io/concrete_estimator/](https://cplbobweir.github.io/concrete_estimator/)
+  >
+  > I manually tested the published application in Chrome on December 7, 2026. The live application correctly calculated a base volume of 2.22 cubic yards, order volume of 2.44 cubic yards, one truckload, and a total estimate of $577.78.
+  >
+  > Complete Stage 10 documentation.
+  >
+  > First, verify my Git identity, fetch the latest remote changes, and safely synchronize my working branch with origin/main. Preserve all uncommitted prompt-log entries and teammate contributions. Stop if any merge conflicts occur.
+  >
+  > Then:
+  >
+  > - Update README.md to reflect all completed estimator features.
+  > - Remove outdated statements describing cost calculations and input validation as pending.
+  > - Add the verified GitHub Pages website link prominently near the top.
+  > - Document the calculation methodology and usage instructions accurately.
+  > - Locate the two application screenshots I saved to my Desktop. Ask me to identify them if necessary.
+  > - Copy the correct screenshots into a screenshots folder in the repository with descriptive filenames.
+  > - Embed both screenshots in README.md using relative paths and descriptive alt text.
+  > - Document the actual deployment and validation results without exaggerating testing coverage.
+  > - Preserve existing team identity and accurately credit team contributions.
+  > - Verify README formatting, screenshot references, and website accessibility.
+  > Only modify README.md, my individual prompt log, and the screenshot assets.
+  >
+  > Record this entire prompt verbatim in my individual prompt log with the actual date and time, summary, files changed, and validation results.
+  >
+  > Do not modify index.html, spec.md, or teammates' files. Do not commit, push, or merge yet.
+  >
+  > Report all changes, validation results, and remaining issues.
+- **Summary of work performed:** Verified Dallin's Git identity and feature branch, fetched the latest origin refs, identified and stashed the uncommitted prompt-log entry, fast-forwarded `dallin-documentation` to `origin/main` with no conflicts, and restored the prompt-log entry. Located both PNG screenshots on the Desktop, copied them into `screenshots/` with descriptive names, rewrote the README to list completed cost and validation features, add the verified live URL, document methodology and usage, credit teammate contributions, embed both screenshots, and describe actual deployment and testing coverage.
+- **Files changed:** `README.md`; `screenshots/live-desktop-estimate.png`; `screenshots/live-desktop-overview.png`; `prompt-logs/Dallin Tadje.md`
+- **Validation results:** Git identity is `Dallin Tadje` (`dtadje@byu.edu`) and the synchronized branch is `dallin-documentation`. `git fetch --prune origin` fetched the approved PR merge on `origin/main` as `cdb290e340794aeffed8e39a272590039d56ab00`. The branch fast-forwarded from `04bd96d` to `cdb290e`; no merge conflict occurred. The live site returned HTTP `200` at `https://cplbobweir.github.io/concrete_estimator/`. Both Desktop screenshots were located and copied: the 12.25 AM image shows the live estimate and summary, and the 12.27 AM image shows the live desktop overview. `README.md` was reviewed for the live URL, implemented features, cost formulas, usage instructions, team credits, screenshot Markdown, and the remaining testing limitations. The screenshot files exist at the referenced relative paths. No application, specification, teammate prompt-log, or shared prompt-history file was modified.
+- **Worked:** Yes for synchronization, screenshot copying, README documentation, and live-site accessibility verification.
+- **Remaining issues:** Full tablet testing, complete mobile interaction testing, browser automation for all seven spec cases, and actual screen-reader testing remain unverified. The README accurately limits validation claims to the documented live test and Jaxon/Dallin manual evidence.
+- **Final formatting check:** Initial `git diff --check` found trailing whitespace in the README team-name line. It was removed. The final rerun passed `git diff --check`; README screenshot references point to existing assets, the live site returned HTTP `200`, and only `README.md`, Dallin's prompt log, and the `screenshots/` assets are changed.
+
+## Entry - 2026-12-07 00:35:31 -07:00
+
+- **Date and time:** 2026-12-07 00:35:31.173 -07:00
+- **Complete verbatim user prompt:**
+
+  > Read AGENTS.md, spec.md, README.md, and my individual prompt log.
+  >
+  > I authorize committing and pushing my completed Stage 10 documentation.
+  >
+  > Before committing:
+  >
+  > - Verify my Git identity is Dallin Tadje.
+  > - Verify my current branch and fetch the latest remote changes.
+  > - Confirm all teammate contributions are preserved.
+  > - Verify that README.md accurately describes the completed application.
+  > - Confirm the GitHub Pages URL returns HTTP 200.
+  > - Verify both screenshot files exist, display correctly, and are referenced using valid relative paths.
+  > - Confirm that my individual prompt log contains all previous requests verbatim.
+  > - Confirm that only README.md, my individual prompt log, and the two screenshot assets have changed.
+  > Record this entire prompt verbatim in my individual prompt log with the actual date and time, summary, files changed, and validation results.
+  >
+  > Stage the authorized files and run git diff --cached --check.
+  >
+  > If all checks pass, create a commit with the message:
+  >
+  > Finalize project documentation, deployment link, and application screenshots
+  >
+  > Push to origin/dallin-documentation and verify that the push succeeded.
+  >
+  > Report the commit ID, author, changed files, validation results, and final Git status.
+  >
+  > Confirm that my three meaningful feature commits are preserved in Git history.
+  >
+  > Do not modify index.html, spec.md, or teammates' files. Do not force-push or merge into main yet. Do not fabricate test results.
+- **Summary of work performed:** Reran identity, branch, fetch, README accuracy, live-site accessibility, screenshot existence and image dimensions, prompt-log completeness, teammate contribution preservation, and changed-file scope checks. The prompt log will be staged with the README and both screenshots, cached whitespace validation will be run, and, if successful, the Stage 10 documentation commit will be created and pushed only to `origin/dallin-documentation`.
+- **Files changed:** `README.md`; `screenshots/live-desktop-estimate.png`; `screenshots/live-desktop-overview.png`; `prompt-logs/Dallin Tadje.md`
+- **Validation results:** Git identity is `Dallin Tadje` (`dtadje@byu.edu`), current branch is `dallin-documentation`, and `git fetch --prune origin` succeeded. The live GitHub Pages URL returned HTTP `200`. README accurately lists completed cost calculations, input validation, responsive Stage 8 appearance, live deployment, methodology, usage, and documented testing limitations. Both screenshot PNGs exist and have valid dimensions (`2940 × 1912` px and `2908 × 1488` px); README relative references are `screenshots/live-desktop-estimate.png` and `screenshots/live-desktop-overview.png`. The changed-file scope is exactly README, Dallin's prompt log, and the two screenshots. Cooper's, Jaxon's, and Dallin's teammate contributions remain in the repository; no teammate prompt log or application/specification file is changed.
