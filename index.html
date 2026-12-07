@@ -1433,9 +1433,23 @@
       input.insertAdjacentElement("afterend", message);
     }
 
+    function hasBadNumberInput(input) {
+      return input.validity.badInput;
+    }
+
     function readPositiveNumber(entry, fieldDefinition, isQuantity = false) {
       const input = entry.querySelector(`[name="${fieldDefinition.name}"]`);
       const rawValue = input.value.trim();
+
+      if (hasBadNumberInput(input)) {
+        showFieldError(
+          input,
+          isQuantity
+            ? "Enter a valid whole number of items."
+            : `Enter a valid finite number in ${fieldDefinition.unit}.`
+        );
+        return null;
+      }
 
       if (rawValue === "") {
         showFieldError(
@@ -1458,6 +1472,11 @@
         return null;
       }
 
+      if (isQuantity && !Number.isInteger(value)) {
+        showFieldError(input, "Enter a whole number of items; fractional quantities are not allowed.");
+        return null;
+      }
+
       if (isQuantity && !Number.isSafeInteger(value)) {
         showFieldError(input, "Enter a positive whole number of items within the supported numeric range.");
         return null;
@@ -1469,6 +1488,11 @@
     function readSettingNumber(name, label, unit, allowZero) {
       const input = document.querySelector(`[name="${name}"]`);
       const rawValue = input.value.trim();
+
+      if (hasBadNumberInput(input)) {
+        showFieldError(input, `Enter a valid finite number in ${unit}.`);
+        return null;
+      }
 
       if (rawValue === "") {
         showFieldError(input, `Enter the required ${label.toLowerCase()} in ${unit}.`);
@@ -1643,6 +1667,13 @@
       calculationStatus.textContent = "Inputs changed. Calculate again to refresh estimate results.";
     }
 
+    function focusFirstInvalid() {
+      const firstInvalid = document.querySelector("input[aria-invalid='true']");
+      if (firstInvalid) {
+        firstInvalid.focus();
+      }
+    }
+
     function calculateEstimate() {
       hasAttemptedCalculation = true;
       clearAllFieldErrors();
@@ -1662,12 +1693,20 @@
 
       if (result.entryCount === 0) {
         calculationStatus.textContent = "Add at least one concrete item before calculating.";
+        if (document.querySelector("input[aria-invalid='true']")) {
+          focusFirstInvalid();
+        } else {
+          document.querySelector("[data-add]").focus();
+        }
         return;
       }
 
       if (!result.isValid || wastePercentage === null || truckCapacity === null ||
         materialRate === null || laborRate === null || deliveryCharge === null) {
-        calculationStatus.textContent = "No estimate results shown. Correct the highlighted dimensions, quantities, and estimate settings, then calculate again.";
+        const invalidCount = document.querySelectorAll("input[aria-invalid='true']").length;
+        const fieldLabel = invalidCount === 1 ? "field needs" : "fields need";
+        calculationStatus.textContent = `No estimate results shown. ${invalidCount} ${fieldLabel} correction. Correct the highlighted dimensions, quantities, and estimate settings, then calculate again.`;
+        focusFirstInvalid();
         return;
       }
 
@@ -1679,6 +1718,7 @@
           "This waste allowance exceeds the supported numeric range."
         );
         calculationStatus.textContent = "No estimate results shown. Reduce the waste allowance and calculate again.";
+        focusFirstInvalid();
         return;
       }
 
@@ -1689,6 +1729,7 @@
           "This estimate exceeds the supported truckload count."
         );
         calculationStatus.textContent = "No estimate results shown. Increase truck capacity and calculate again.";
+        focusFirstInvalid();
         return;
       }
 
@@ -1709,6 +1750,7 @@
           "This rate exceeds the supported numeric range."
         );
         calculationStatus.textContent = `No estimate results shown. Reduce the ${badCost[2]} and calculate again.`;
+        focusFirstInvalid();
         return;
       }
 
