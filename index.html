@@ -1160,7 +1160,7 @@
           <div class="summary-head">
             <span class="section-kicker">03 / Estimate summary</span>
             <h2 id="summary-title">Project estimate</h2>
-            <p>Base volume, waste, order volume, and truckloads appear here; cost calculations remain placeholders.</p>
+            <p>Base volume, waste, order volume, truckloads, and costs appear here.</p>
           </div>
           <div class="summary-body">
             <p class="summary-label">Concrete by shape</p>
@@ -1181,13 +1181,14 @@
             </div>
             <p class="delivery-note">Delivery-load estimate; not a count of distinct physical vehicles.</p>
             <div class="cost-list" aria-label="Estimated cost breakdown">
-              <div class="summary-row"><span>Material</span><output>$— USD</output></div>
-              <div class="summary-row"><span>Labor</span><output>$— USD</output></div>
-              <div class="summary-row"><span>Delivery</span><output>$— USD</output></div>
-              <div class="cost-total"><span>Total estimate</span><output>$— USD</output></div>
+              <div class="summary-row"><span>Material</span><output id="material-cost-output">$— USD</output></div>
+              <div class="summary-row"><span>Labor</span><output id="labor-cost-output">$— USD</output></div>
+              <div class="summary-row"><span>Delivery</span><output id="delivery-cost-output">$— USD</output></div>
+              <div class="cost-total"><span>Total estimate</span><output id="total-cost-output">$— USD</output></div>
             </div>
+            <p class="delivery-note">The total is rounded from unrounded costs, so it may differ by $0.01 USD from the sum of the rounded line items.</p>
             <button class="summary-action" id="calculate-button" type="button" aria-describedby="calculation-status">Calculate</button>
-            <p class="calculation-status" id="calculation-status" role="status" aria-live="polite">Calculates base volume, waste, and truckloads only. Costs remain placeholders.</p>
+            <p class="calculation-status" id="calculation-status" role="status" aria-live="polite">Calculates volumes, waste, truckloads, and costs.</p>
           </div>
         </section>
 
@@ -1343,6 +1344,18 @@
     const truckCapacityOutput = document.getElementById("truck-capacity-output");
     const truckloadsOutput = document.getElementById("truckloads-output");
     const calculationStatus = document.getElementById("calculation-status");
+    const materialCostOutput = document.getElementById("material-cost-output");
+    const laborCostOutput = document.getElementById("labor-cost-output");
+    const deliveryCostOutput = document.getElementById("delivery-cost-output");
+    const totalCostOutput = document.getElementById("total-cost-output");
+    const usdFormatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD"
+    });
+
+    function formatUsd(amount) {
+      return `${usdFormatter.format(amount)} USD`;
+    }
     const truckloadFormatter = new Intl.NumberFormat("en-US", {
       maximumFractionDigits: 0
     });
@@ -1386,6 +1399,10 @@
       orderVolumeOutput.textContent = "— yd³";
       truckCapacityOutput.textContent = "— yd³ / truckload";
       truckloadsOutput.textContent = "— truckloads";
+      materialCostOutput.textContent = "$— USD";
+      laborCostOutput.textContent = "$— USD";
+      deliveryCostOutput.textContent = "$— USD";
+      totalCostOutput.textContent = "$— USD";
     }
 
     function clearFieldError(input) {
@@ -1639,13 +1656,17 @@
         "yd³ / truckload",
         false
       );
+      const materialRate = readSettingNumber("material-rate", "Material rate", "USD / yd³", true);
+      const laborRate = readSettingNumber("labor-rate", "Labor rate", "USD / yd³", true);
+      const deliveryCharge = readSettingNumber("delivery-charge", "Delivery charge", "USD / truckload", true);
 
       if (result.entryCount === 0) {
         calculationStatus.textContent = "Add at least one concrete item before calculating.";
         return;
       }
 
-      if (!result.isValid || wastePercentage === null || truckCapacity === null) {
+      if (!result.isValid || wastePercentage === null || truckCapacity === null ||
+        materialRate === null || laborRate === null || deliveryCharge === null) {
         calculationStatus.textContent = "No estimate results shown. Correct the highlighted dimensions, quantities, and estimate settings, then calculate again.";
         return;
       }
@@ -1671,9 +1692,33 @@
         return;
       }
 
+      const materialCost = orderVolume * materialRate;
+      const laborCost = result.baseVolume * laborRate;
+      const deliveryCost = truckloads * deliveryCharge;
+      const totalCost = materialCost + laborCost + deliveryCost;
+      const costChecks = [
+        [materialCost, "material-rate", "material rate"],
+        [laborCost, "labor-rate", "labor rate"],
+        [deliveryCost, "delivery-charge", "delivery charge"],
+        [totalCost, "delivery-charge", "cost rates"]
+      ];
+      const badCost = costChecks.find(([cost]) => !Number.isFinite(cost));
+      if (badCost) {
+        showFieldError(
+          document.querySelector(`[name="${badCost[1]}"]`),
+          "This rate exceeds the supported numeric range."
+        );
+        calculationStatus.textContent = `No estimate results shown. Reduce the ${badCost[2]} and calculate again.`;
+        return;
+      }
+
       renderVolumeResults(result);
       renderWasteTruckResults(wasteVolume, orderVolume, truckloads);
-      calculationStatus.textContent = "Base volume, waste, and truckloads calculated. Cost results remain placeholders.";
+      materialCostOutput.textContent = formatUsd(materialCost);
+      laborCostOutput.textContent = formatUsd(laborCost);
+      deliveryCostOutput.textContent = formatUsd(deliveryCost);
+      totalCostOutput.textContent = formatUsd(totalCost);
+      calculationStatus.textContent = "Volumes, waste, truckloads, and costs calculated.";
     }
 
     document.addEventListener("input", (event) => {
