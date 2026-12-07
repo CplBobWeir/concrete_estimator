@@ -248,3 +248,123 @@
 - **Merge commit:** `9f25b3045509981e2b333a13af3257063960b390`, with parents `758ea8be25f8f630f840e95d67534ba05ac3beda` and `8732544adbff328613a14aa8ed922fbbf12abbf2`; author Dallin Tadje `<dtadje@byu.edu>`.
 - **Validation results:** Static serving test passed; `index.html` was served locally at `http://127.0.0.1:8765/index.html` and contained the team name, cost outputs, `calculateEstimate`, and cost formulas. Independent Python formula checks passed: combined base `3.83 yd³`, waste `0.38 yd³`, order `4.21 yd³`, 3 truckloads, costs `$631.99 USD`, `$287.27 USD`, `$300.00 USD`, and total `$1,219.25 USD`; exact capacity returned `1.00 yd³` and 1 truckload; 4.04-inch decimal thickness returned `1.01 yd³` and 2 truckloads. Jaxon's documented Stage 7 suite reports all seven spec cases passed, but browser automation and actual screen-reader testing were not performed in this session. The cost overflow guard and some accessibility claims remain limitations documented by Jaxon. Cached merge validation found trailing whitespace in Jaxon's existing merged prompt log at lines 234, 237, and 241; it was not modified.
 - **Worked:** Yes. Stages 5–7 are integrated locally, but no push or merge into `main` occurred.
+
+## Entry - 2026-12-06 23:42:56 -07:00
+
+- **Date and time:** 2026-12-06 23:42:56.995 -07:00
+- **Complete verbatim user prompt:**
+
+  > Read AGENTS.md, spec.md, index.html, README.md, my individual prompt log, and Jaxon's Stage 7 validation results.
+  >
+  > Implement Stage 8: Appearance improvements and TA wow factor.
+  >
+  > Transform the existing Concrete Estimator into a polished, professional, responsive construction estimating application.
+  >
+  > Design objectives:
+  >
+  > - Preserve the existing BYU navy, royal blue, white, and light gray branding.
+  > - Preserve the team name Two Guys, a Guy, and a Dream.
+  > - Improve typography, spacing, alignment, and visual hierarchy.
+  > - Create a professional header and consistent card styling.
+  > - Make input fields and units easy to understand.
+  > - Improve the visual presentation of volume, waste, truckload, and cost results.
+  > - Make total estimated cost a prominent result.
+  > - Add tasteful construction-inspired visual details using CSS or inline SVG where appropriate.
+  > - Improve button styling, hover states, and keyboard focus indicators.
+  > - Make the application visually impressive on both desktop and mobile devices.
+  > - Add subtle transitions where appropriate and respect reduced-motion preferences.
+  > - Improve accessibility, contrast, and error-message presentation.
+  > Preserve every existing calculation, validation rule, input field, output, required disclaimer, team identity, and specification requirement.
+  >
+  > Do not introduce external dependencies, frameworks, external services, printing, exporting, persistence, or unrelated features.
+  >
+  > Keep the application self-contained within index.html.
+  >
+  > Make no unnecessary changes to calculation or validation JavaScript.
+  >
+  > After implementation:
+  >
+  > - Rerun all seven specification validation cases using the actual application where possible.
+  > - Verify that calculated results remain identical to the pre-appearance implementation.
+  > - Check responsive layouts at desktop, tablet, and mobile widths.
+  > - Check keyboard navigation, visible focus, error messages, and stale-result clearing.
+  > - Verify that no unintended files or teammate contributions were changed.
+  > - Run Git whitespace validation.
+  > - Clearly distinguish actual browser tests from static code inspection and independent calculations.
+  > Only modify index.html and my individual prompt log.
+  >
+  > Record this entire prompt verbatim with the actual date and time, summary, files changed, and actual validation results.
+  >
+  > Do not commit, push, merge, or deploy yet. Report all improvements, test results, limitations, and remaining issues.
+- **Summary of work performed:** Implemented a self-contained Stage 8 presentation refinement in `index.html`. Added a construction-grid page texture, subtle header construction motif, animated card entrance, stronger heading rules, refined shape cards and concrete-entry cards, clearer hover/active states, more prominent total-cost presentation, improved button styling, visible focus indicators, error styling, and reduced-motion support. Preserved existing markup, outputs, JavaScript calculations, validation logic, BYU branding, team identity, disclaimers, and US customary units.
+- **Files changed:** `index.html`; `prompt-logs/Dallin Tadje.md`
+- **Validation results:**
+  - `git diff --check` passed.
+  - Git status confirms only `index.html` and Dallin's prompt log are changed in this response.
+  - Static local HTTP load passed; `http://127.0.0.1:8765/index.html` served the page and included the team name, cost outputs, calculation function, and reduced-motion rule.
+  - JavaScript calculation and validation function bodies were not changed; diff inspection found no new changes to calculation, volume, waste, truckload, cost, or validation symbols.
+  - Independent formula checks produced the specification-compatible results: slab `2.22 yd³` and 3 truckloads; two-footing entry `0.44 yd³` and 1 truckload; column `1.16 yd³` and 2 truckloads; exact-capacity slab `1.00 yd³` and 1 truckload; decimal 4.04-inch slab `1.01 yd³` and 2 truckloads.
+  - Combined project independent calculation produced base `3.83 yd³`, waste `0.38 yd³`, order `4.21 yd³`, 3 truckloads, material `$631.99 USD`, labor `$287.27 USD`, delivery `$300.00 USD`, and total `$1,219.25 USD`.
+  - Static responsive checks confirm existing media queries at 930 px, 720 px, and 430 px plus the current desktop, tablet, and mobile grid rules. `prefers-reduced-motion` is present.
+  - Static code inspection confirms visible `:focus-visible` treatment, button hover/active states, `aria-invalid` styling, and inline field-error presentation.
+  - Actual browser interaction testing was not performed because no browser executable or browser automation package was available in the environment.
+  - Actual screen-reader testing was not performed.
+  - Jaxon's Stage 7 browser evidence remains external to this appearance pass: it reports 7/7 specification cases passed, a 11/12 automated test pass with one overly narrow no-entry test expectation, cost-overflow limitations, and pending screen-reader verification.
+- **Remaining issues:** Actual browser automation should be run before final submission for all seven cases, 320 px/768 px/1280 px layouts, keyboard focus, invalid-field behavior, stale-result clearing, and visual screenshots. The cost rounding and pending design-review decisions should remain unchanged unless the team resolves them separately.
+- **Worked:** Yes for the CSS/presentation implementation and static/independent validation. Full browser and screen-reader verification remains unperformed.
+
+## Entry - 2026-12-06 23:59:12 -07:00
+
+- **Date and time:** 2026-12-06 23:59:12.415 -07:00
+- **Complete verbatim user prompt:**
+
+  > Read AGENTS.md, spec.md, index.html, and my individual prompt log.
+  >
+  > I have manually tested the Stage 8 appearance improvements in Chrome on December 6, 2026.
+  >
+  > Actual manual validation results:
+  >
+  > - Desktop header, input cards, BYU branding, and estimate summary visually reviewed successfully.
+  > - Mobile header and results section visually reviewed at a 400 x 660 pixel viewport.
+  > - Unused footing and column entries successfully removed.
+  > - Tested a slab measuring 12 ft by 10 ft by 6 inches, quantity 1, with 10% waste, 10 cubic yard truck capacity, $150 material rate, $50 labor rate, and $100 delivery rate.
+  > - Actual base volume: 2.22 cubic yards.
+  > - Actual waste volume: 0.22 cubic yards.
+  > - Actual order volume: 2.44 cubic yards.
+  > - Actual truckloads: 1.
+  > - Actual material cost: $366.67.
+  > - Actual labor cost: $111.11.
+  > - Actual delivery cost: $100.00.
+  > - Actual total estimate: $577.78.
+  > - Negative slab length of -12 was rejected with a red input border and a clear inline error message.
+  > - Previous visible estimate results were cleared following invalid input.
+  > Do not claim that all seven specification cases were independently retested in Chrome. Full mobile interaction, tablet testing, browser automation, and screen-reader testing remain unverified.
+  >
+  > Review the Stage 8 changes against the specification. Confirm that calculation and validation JavaScript remains unchanged from Jaxon's completed implementation.
+  >
+  > Verify my Git identity, branch, and changed files. Run all available regression checks and staged whitespace validation.
+  >
+  > Record this entire prompt verbatim in my individual prompt log with the actual date and time, summary, files changed, and validation results.
+  >
+  > If all available checks pass with no unexpected changes, I authorize committing index.html and my updated individual prompt log with the message:
+  >
+  > Polish estimator appearance and responsive user experience
+  >
+  > Push my completed branch to origin/dallin-documentation. Verify the commit ID, author, remote push, and clean working directory.
+  >
+  > Do not modify teammates' files, merge into main, force-push, or deploy yet.
+  >
+  > Report all results and remaining limitations.
+- **Summary of work performed:** Recorded the actual December 6, 2026 Chrome manual Stage 8 test results in Dallin's individual prompt log. Reviewed the Stage 8 CSS changes against `spec.md`, confirmed that Jaxon's calculation and validation JavaScript is unchanged from commit `8732544`, independently reproduced the manual slab scenario, verified Git identity and branch scope, and prepared the two authorized files for staged validation and an authorized commit/push.
+- **Files changed:** `index.html`; `prompt-logs/Dallin Tadje.md`
+- **Validation results:**
+  - Git identity is `Dallin Tadje` (`dtadje@byu.edu`) and the branch is `dallin-documentation`.
+  - Remote fetch succeeded without a merge or tracked-file modification.
+  - Unstaged scope is exactly `index.html` and `prompt-logs/Dallin Tadje.md`.
+  - `git diff --check` passed.
+  - Independent regression calculation exactly matched the manual Chrome slab scenario: base `2.222222... yd³` displayed `2.22 yd³`, waste `0.222222... yd³` displayed `0.22 yd³`, order `2.444444... yd³` displayed `2.44 yd³`, 1 truckload, material `$366.666... USD` displayed `$366.67 USD`, labor `$111.111... USD` displayed `$111.11 USD`, delivery `$100.00 USD`, and total `$577.777... USD` displayed `$577.78 USD`.
+  - Diff comparison against Jaxon Stage 7 commit `8732544` found no changes to calculation, validation, shape, formatting, or result-rendering JavaScript. Only presentation-related CSS and the prompt log changed.
+  - The manual Chrome report confirms desktop and 400 × 660 px mobile visual review, removal of unused footing/column entries, successful calculation, negative-length rejection with red border and inline message, and stale-result clearing.
+  - Full mobile interaction, tablet testing, browser automation, and screen-reader testing remain unverified. The Stage 7 one-cent rounding-policy decision and cost-overflow limitation remain pending or documented.
+  - All seven specification cases were not independently retested in Chrome during this Stage 8 prompt.
+- **Worked:** Yes for available static and independent regression checks. Full browser automation and actual screen-reader testing remain unavailable or unperformed.
