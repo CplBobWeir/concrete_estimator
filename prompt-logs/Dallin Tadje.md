@@ -1,4 +1,4 @@
-# Dalllin Tadje - Prompt Log
+# Dallin Tadje - Prompt Log
 
 ## Entry - 2026-12-06 23:05:31 -07:00
 
@@ -566,3 +566,48 @@
 - **Summary of work performed:** Reran identity, branch, fetch, README accuracy, live-site accessibility, screenshot existence and image dimensions, prompt-log completeness, teammate contribution preservation, and changed-file scope checks. The prompt log will be staged with the README and both screenshots, cached whitespace validation will be run, and, if successful, the Stage 10 documentation commit will be created and pushed only to `origin/dallin-documentation`.
 - **Files changed:** `README.md`; `screenshots/live-desktop-estimate.png`; `screenshots/live-desktop-overview.png`; `prompt-logs/Dallin Tadje.md`
 - **Validation results:** Git identity is `Dallin Tadje` (`dtadje@byu.edu`), current branch is `dallin-documentation`, and `git fetch --prune origin` succeeded. The live GitHub Pages URL returned HTTP `200`. README accurately lists completed cost calculations, input validation, responsive Stage 8 appearance, live deployment, methodology, usage, and documented testing limitations. Both screenshot PNGs exist and have valid dimensions (`2940 × 1912` px and `2908 × 1488` px); README relative references are `screenshots/live-desktop-estimate.png` and `screenshots/live-desktop-overview.png`. The changed-file scope is exactly README, Dallin's prompt log, and the two screenshots. Cooper's, Jaxon's, and Dallin's teammate contributions remain in the repository; no teammate prompt log or application/specification file is changed.
+
+## Entry - 2026-12-07 00:48:55 -07:00
+
+- **Date and time:** 2026-12-07 00:48:55.390 -07:00
+- **Complete verbatim user prompt:**
+
+  > Complete the final CCE 270 assignment compliance review using these official rubric requirements:
+  >
+  > - Working application matching the final specification: 19 points.
+  > - Substance and usefulness: 10 points.
+  > - Final spec with validation plan: 10 points.
+  > - Documented validation and correction of failures: 15 points.
+  > - README with description, intended users, usage instructions, at least two screenshots, and running instructions: 6 points.
+  > - Complete individual prompt logs: 5 points.
+  > - Teamwork demonstrated through individual commits and prompts: 10 points.
+  > - Report of each teammate's contributions: 5 points.
+  > - Presentation and live demo: 10 points.
+  > - TA wow factor: 10 points.
+  > Additionally, verify that README contains links to any outside resources and data sources actually used, or accurately states that none were used if applicable. Confirm that spec.md matches the implemented application.
+  >
+  > Fetch the latest repository state. Verify all teammates' contributions and my completed documentation and Stage 11 review commits are preserved.
+  >
+  > Identify any missing repository requirements. Do not fabricate validation results, presentation attendance, or rubric scores.
+  >
+  > Make only necessary documentation corrections, preserving all teammate contributions. Update my individual prompt log with this complete verbatim prompt, actual timestamp, summary, changed files, and validation results.
+  >
+  > I authorize committing and pushing these final documentation and rubric-review updates to dallin-documentation. Do not force-push or merge into main.
+  >
+  > Report final readiness and any outstanding requirements.
+- **Summary of work performed:** Completed the supplied-rubric compliance review, fetched the latest repository state, added source/resource links and an assignment-documentation status section to README, corrected Dallin's prompt-log heading typo, and recorded this prompt verbatim. Verified the final specification against the implementation, live Pages response and screenshot references, teammate logs and contribution records, Git history, and documented test limitations. No application or teammate files were changed.
+- **Files changed:** `README.md`; `prompt-logs/Dallin Tadje.md`
+- **Validation results:** Git identity is `Dallin Tadje` (`dtadje@byu.edu`) and the branch is `dallin-documentation`. `git fetch --prune origin` succeeded and the worktree is clean before this documentation entry. README now links the live app, Math Is Fun volume/cylinder references, and NIST unit-conversion guidance, and explicitly states that no API, dataset, package, framework, external service, or live-pricing source is used. The implemented app remains consistent with `spec.md`: shapes, units, formulas, waste, truckloads, costs, validation, stale-result clearing, branding, and out-of-scope exclusions match the specification. GitHub Pages returned HTTP `200`; both README screenshot paths exist and reference valid PNG files. Cooper, Jaxon, and Dallin have individual prompt logs and commit evidence. Jaxon's Stage 7 log contains a placeholder where a prior Stage 7 prompt is described as omitted for space, so the rubric's complete-prompt-log requirement is not fully verified for Jaxon's record. Presentation attendance and TA wow-factor evaluation are not documented in the repository and cannot be scored. The official downloadable rubric rubric file is not present; no numeric rubric points or presentation attendance are claimed.
+- **Rubric readiness:**
+  - Working application: PASS based on implementation and documented/live Chrome results.
+  - Substance and usefulness: PASS.
+  - Final spec with validation plan: PASS.
+  - Documented validation and correction of failures: PASS for repository-documented Stage 5–7 and Stage 8 evidence; actual complete live browser rerun remains UNVERIFIED.
+  - README: PASS for description, intended users, usage, running instructions, live link, sources, and at least two screenshots.
+  - Individual prompt logs: UNVERIFIED for Jaxon's omitted Stage 7 prompt; Cooper and Dallin prompt histories are present.
+  - Teamwork: PASS for individual commits and prompt logs, subject to Jaxon's prompt completeness limitation.
+  - Contribution report: PASS.
+  - Presentation/live demo: UNVERIFIED; no attendance or demo record is claimed.
+  - TA wow factor: UNVERIFIED for scoring; the polished BYU-branded interface is implemented and screenshots document it.
+- **Outstanding requirements:** Obtain or add Jaxon's exact omitted Stage 7 prompt text if its original prompt is recoverable; actual full live-browser rerun of all seven cases; complete tablet/mobile/screen-reader testing; official-rubric source and attendance/demo evidence. No application defect or missing implemented-spec requirement was found.
+- **Worked:** Yes for documentation corrections and compliance review.
