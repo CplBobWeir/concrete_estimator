@@ -369,6 +369,68 @@
   - All seven specification cases were not independently retested in Chrome during this Stage 8 prompt.
 - **Worked:** Yes for available static and independent regression checks. Full browser automation and actual screen-reader testing remain unavailable or unperformed.
 
+## Entry - 2026-12-07 00:40:49 -07:00
+
+- **Date and time:** 2026-12-07 00:40:49.873 -07:00
+- **Complete verbatim user prompt:**
+
+  > Read AGENTS.md, spec.md, README.md, index.html, and all individual prompt logs.
+  >
+  > Complete Stage 11: Final specification and rubric review.
+  >
+  > Safely synchronize with origin/main and preserve all team contributions.
+  >
+  > Perform a comprehensive final audit of the project:
+  >
+  > - Check every requirement in spec.md.
+  > - Run all seven specification validation cases using the actual application if possible.
+  > - Verify calculations, waste, truckloads, costs, input validation, and stale-result clearing.
+  > - Verify BYU branding, team identity, responsive styling, and required disclaimers.
+  > - Verify GitHub Pages is live.
+  > - Verify README accuracy and screenshot references.
+  > - Verify all three teammates' contributions and individual prompt logs.
+  > - Verify my three meaningful feature commits are preserved.
+  > - Identify any missing requirements or outstanding issues.
+  > Do not fabricate testing results. Clearly distinguish actual browser tests, independent calculations, static inspection, and unperformed tests.
+  >
+  > If the official assignment rubric is unavailable, explicitly state that limitation.
+  >
+  > Record this entire prompt verbatim in my individual prompt log with the actual date and time, summary, files changed, and validation results.
+  >
+  > If no defects are found, I authorize committing and pushing my final review log to my dallin-documentation branch. Do not force-push, overwrite teammate contributions, or modify application functionality.
+  >
+  > Provide a concise PASS, FAIL, or UNVERIFIED checklist and a final submission-readiness report.
+- **Summary of work performed:** Read the team rules, full specification, final README, final application, and all individual prompt logs. Safely synchronized `dallin-documentation` with `origin/main` and verified teammate history. Audited specification requirements, live Pages accessibility, README/screenshot references, calculation formulas, validation and stale-result code, branding/disclaimer markup, Git history, and official-rubric availability. No application functionality or teammate file was modified.
+- **Files changed:** `prompt-logs/Dallin Tadje.md`
+- **Verification summary:**
+  - **PASS — Project structure:** Static self-contained `index.html`, no build or backend requirement.
+  - **PASS — Shape inputs:** Multiple slab, rectangular-footing, and cylindrical-column entries and optional names are present.
+  - **PASS — US customary units:** Labels and outputs use feet, inches, cubic yards, truckloads, and USD where applicable.
+  - **PASS — Calculations:** Static and independent formulas match Cases 1–6; the code uses full-precision calculations and display-only rounding.
+  - **PASS — Cost calculations:** Material, labor, delivery, and total formulas are implemented consistently with `spec.md`.
+  - **PASS — Validation:** Required, finite, positive, whole-quantity, nonnegative-waste/rate, and truck-capacity rules are present with inline errors and stale-result clearing.
+  - **PASS — Branding:** Navy/royal-blue theme, team name, BYU course line, and independent-project disclaimer are present.
+  - **PASS — Responsive styling:** CSS media queries cover desktop, tablet, and narrow mobile widths; reduced-motion support is present.
+  - **PASS — GitHub Pages:** The live URL returned HTTP `200`; Chrome headless successfully loaded and rendered the page at 1280 × 900.
+  - **PASS — README:** Live link, implemented features, methodology, usage, team credits, screenshots, and testing limitations are accurate.
+  - **PASS — Prompt logs:** Cooper, Jaxon, and Dallin logs exist and preserve individual work records.
+  - **PASS — Dallin commits:** `758ea8b`, `04bd96d`, and `452198a` are preserved and authored by Dallin Tadje.
+  - **UNVERIFIED — Complete browser rerun:** Jaxon's and Dallin's documented browser tests cover key cases, but this final audit did not interact with all seven cases in the live application. The actual Chrome headless test only loaded/rendered the live desktop page.
+  - **UNVERIFIED — Tablet/mobile interaction and screen-reader testing:** Not performed in this final audit.
+  - **UNVERIFIED — Cost overflow edge and one-cent policy:** Overflow and actual screen-reader behavior remain limited; the `$0.01 USD` rounding discrepancy remains documented.
+  - **UNVERIFIED — Official rubric:** No official assignment-rubric file was found in the workspace, so rubric compliance could not be checked item-by-item against the official rubric.
+- **Independent calculation results:**
+  - Case 1: base `2.22 yd³`, 3 truckloads.
+  - Case 2: base `0.44 yd³`, 1 truckload.
+  - Case 3: base `1.16 yd³`, 2 truckloads.
+  - Case 4: base `3.83 yd³`, waste `0.38 yd³`, order `4.21 yd³`, 3 truckloads, material `$631.99 USD`, labor `$287.27 USD`, delivery `$300.00 USD`, total `$1,219.25 USD`.
+  - Case 5: base/order `1.00 yd³`, 1 truckload.
+  - Case 6: base/order `1.01 yd³`, 2 truckloads.
+  - Case 7: invalid-input behavior was reviewed statically and documented by earlier manual/browser evidence; no new live interaction was performed in this audit.
+- **Outstanding issues:** Full mobile/tablet interaction, browser automation for every spec case, actual screen-reader testing, cost-overflow coverage, and official-rubric confirmation remain unverified. The specification's pending rounding-policy decisions should remain documented rather than silently changed.
+- **Submission readiness:** PASS for repository structure, implemented application features, live deployment, documentation, prompt logs, and Git history. UNVERIFIED items prevent claiming complete rubric or accessibility test coverage, but they are documented limitations rather than known application defects.
+- **Worked:** Yes for synchronization and read-only final audit. No application defects or required missing specification implementation were found.
+
 ## Entry - 2026-12-07 00:02:16 -07:00
 
 - **Date and time:** 2026-12-07 00:02:16.152 -07:00
