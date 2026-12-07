@@ -119,3 +119,131 @@
   > Verify that the push succeeded. Report the commit ID, author, branch, validation results, and final Git status.
   >
   > Do not merge into main, modify application files, overwrite teammate contributions, force-push, or deploy anything. Stop if any unexpected changes or errors occur.
+
+## Entry - 2026-12-06 23:16:23 -07:00
+
+- **Date and time:** 2026-12-06 23:16:23.516 -07:00
+- **Complete verbatim user prompt:**
+
+  > Read AGENTS.md, spec.md, README.md, index.html, and my individual prompt log.
+  >
+  > Prepare for Stage 9: GitHub Pages deployment.
+  >
+  > Fetch the latest remote repository information without merging or modifying application files.
+  >
+  > Determine:
+  >
+  > - Whether the current application meets the technical requirements for GitHub Pages hosting.
+  > - Whether any additional configuration files are necessary.
+  > - The expected GitHub Pages URL.
+  > - Whether GitHub Pages is already configured, if this can be verified.
+  > - Whether my collaborator permissions allow me to configure GitHub Pages or whether Cooper, as repository owner, must enable it.
+  > - The exact deployment and verification steps we should follow.
+  > Also prepare a preliminary plan for Stage 8 appearance improvements and TA wow-factor features that preserves the existing BYU branding, team identity, calculations, and functionality.
+  >
+  > Do not implement appearance changes yet. Do not modify index.html, spec.md, README.md, or any teammate's files.
+  >
+  > Record this entire prompt verbatim in my individual prompt log with the actual date and time, summary, files changed, and validation results.
+  >
+  > Distinguish verified facts from assumptions. Do not fabricate deployment or testing results.
+  >
+  > Do not commit, push, merge, or deploy anything yet. Report your findings.
+- **Summary of work performed:** Read the team rules and specification, reviewed README deployment status and the static application entrypoint, verified Git identity and branch, fetched latest remote information, queried public GitHub repository metadata and Pages endpoints, and prepared deployment and Stage 8 plans. GitHub Pages configuration was not changed and no application or teammate files were modified.
+- **Files changed:** `prompt-logs/Dallin Tadje.md`
+- **Verified facts:**
+  - Git identity is `Dallin Tadje` (`dtadje@byu.edu`) and the current branch is `dallin-documentation`.
+  - `git fetch --prune origin` completed successfully without merging.
+  - The repository is public and uses `CplBobWeir/concrete_estimator`.
+  - `index.html` is at the repository root and contains embedded CSS and client-side JavaScript.
+  - The application has no framework build step and no external script, stylesheet, or HTTP resource references found in `index.html`.
+  - The public GitHub API reports `has_pages: false`.
+  - A public unauthenticated Pages API request returned `404`, consistent with Pages not being configured or not being accessible through the unauthenticated request.
+  - No additional configuration file is needed for a basic root-`index.html` Pages deployment.
+  - The expected project Pages URL, if enabled from the root of `main`, is `https://cplbobweir.github.io/concrete_estimator/`. This URL is not currently verified live.
+- **Verified limitations and assumptions:**
+  - Collaborator permissions were not verifiable without authenticated GitHub account/API access and the GitHub CLI is not installed. It is not verified whether Dallin can enable Pages.
+  - It is safest to assume that Cooper, the repository owner, may need to enable Pages or grant the required Pages permission.
+  - Final permission status must be confirmed in the GitHub repository settings or by Cooper.
+- **Deployment steps:** 1. Complete, merge, and independently validate teammate 1's Stage 5–7 cost implementation. 2. Complete Stage 8 appearance work and rerun every applicable spec validation case. 3. Merge the integrated implementation into `main` only after team approval. 4. Cooper or an authorized repository administrator opens repository Settings > Pages. 5. Configure Source to Deploy from a branch, select `main`, and select `/ (root)`. 6. Save and wait for GitHub to report a successful build/deployment. 7. Open the expected Pages URL and verify branding, responsive layout, controls, calculations, and validation. 8. Test desktop and narrow viewports and every applicable spec case; record actual results. 9. Add the verified URL and screenshots to README.md only after success.
+- **Stage 8 preliminary plan:** Preserve the existing navy `#002E5D`, royal blue `#0062B8`, white, light gray, team identity, course line, footer disclaimer, US customary units, and responsive behavior. First improve visual hierarchy and readability: stronger summary emphasis, consistent construction-related iconography, clearer required-field cues, polished mobile spacing, and accessible focus/hover/error states. Add TA wow-factor features only if small and specification-compatible. Do not add printing/exporting, persistence, external services, or out-of-scope features. Implement appearance as one coherent `index.html` change, followed by spec validation and responsive/keyboard review.
+- **Worked:** Partially. Repository and static-hosting facts were verified, but live Pages status and collaborator permission status could not be verified from available unauthenticated metadata; no deployment or testing was performed.
+
+## Entry - 2026-12-06 23:20:12 -07:00
+
+- **Date and time:** 2026-12-06 23:20:12.393 -07:00
+- **Complete verbatim user prompt:**
+
+  > Read AGENTS.md, spec.md, and my individual prompt log.
+  >
+  > Fetch the latest changes from origin without merging or modifying my working branch.
+  >
+  > Inspect origin/main, recent commit history, and the remote version of index.html to determine whether teammate 1 has completed and pushed Stages 5–7.
+  >
+  > Specifically check for:
+  >
+  > - Stage 5: Cost calculations.
+  > - Stage 6: Input validation.
+  > - Stage 7: Documented validation testing.
+  > Report the latest commit IDs, implemented features, and any remaining incomplete requirements. Do not assume that implemented code has passed testing without supporting evidence.
+  >
+  > Verify that my previous deployment-preparation prompt was recorded completely and verbatim in my individual prompt log.
+  >
+  > Record this current prompt verbatim, with the actual date and time, summary, files changed, and validation results.
+  >
+  > Do not modify index.html, spec.md, README.md, or any teammate's files.
+  >
+  > Do not merge, commit, push, or deploy anything yet.
+- **Summary of work performed:** Read `AGENTS.md`, `spec.md`, and Dallin's individual prompt log. Verified Git identity and branch, fetched latest remote changes without merging, inspected `origin/main` history and the remote `index.html`, and checked Stage 5–7 implementation evidence and documentation. Recorded this current prompt and findings in Dallin's individual prompt log. No merge, commit, push, deployment, or application/team-file modification occurred.
+- **Files changed:** `prompt-logs/Dallin Tadje.md`
+- **Remote findings:**
+  - Latest `origin/main` commit: `df54d4bba3c1932b1d5927a313f46d344df23df4`, dated 2026-12-06 23:19:07 -07:00, subject `Implement Stage 6 input validation`.
+  - Stage 5 commit: `9377993a31aeef6ade37136d3248970a97037ab9`, dated 2026-12-06 23:09:53 -07:00, subject `Implement Stage 5 concrete cost calculations`.
+  - `9377993` is an ancestor of `df54d4b`.
+  - Stage 5 is implemented in the remote `index.html`: material cost equals order volume times material rate, labor cost equals base volume times labor rate, delivery cost equals truckloads times delivery charge, and total equals the sum of the three costs. Display formatting and full-precision/round-at-display behavior are present. The remote UI includes cost output IDs, a rounding notice, stale-cost placeholders, and cost overflow guards.
+  - Stage 6 is implemented in the remote `index.html`: required/finite/nonnegative validation, positive truck capacity and dimensions, positive whole-number quantities, inline `aria-invalid` and `aria-describedby` errors, focus to the first invalid field, invalid-count status text, and stale-result clearing are present.
+  - Supporting evidence exists in Jaxon's remote prompt log for manual Stage 5 and Stage 6 validation, including manual combined and invalid-input scenarios. However, only that log is supporting evidence, and no browser automation or independently rerun test artifacts are present in the remote repository.
+  - Stage 7 is incomplete: Jaxon’s remote prompt log explicitly says Stage 7 was not started and that full validation across all specification cases is reserved for Stage 7. No commit documenting Stage 7 or a final validation plan/test report was found in `origin/main` history.
+- **Remaining requirements:**
+  - Stage 7 should provide comprehensive documented testing of all hand-worked cases, edge cases, property checks, invalid-input cases, responsive behavior, keyboard behavior, and stale-result behavior.
+  - Independent final verification of the combined $1,219.25 versus $1,219.26 rounding policy remains unresolved by the specification.
+  - Deployment should wait until Stage 7 is complete and the integrated `main` implementation is independently verified.
+- **Previous prompt verification:** The previous deployment-preparation prompt at 2026-12-06 23:16:23.516 -07:00 is present in this individual log. Its complete verbatim prompt text is recorded under `Entry - 2026-12-06 23:16:23 -07:00`; no deployment or testing result was fabricated in that entry.
+- **Validation results:** `git fetch --prune origin` succeeded; `origin/main` was inspected without checking out or merging it. Remote tip resolved to `df54d4bba3c1932b1d5927a313f46d344df23df4`. Remote `index.html` contains Stage 5 cost code and Stage 6 validation code. Jaxon's prompt log records manual Stage 5/Stage 6 checks but explicitly leaves Stage 7 incomplete. `git diff --check` passed for the individual log. Working-branch status before this entry showed only Dallin's prompt log modified. No prohibited file was modified.
+- **Worked:** Yes for the remote-status inspection and documentation. Stage 7 remains incomplete and should not be assumed complete or fully tested.
+
+## Entry - 2026-12-06 23:36:13 -07:00
+
+- **Date and time:** 2026-12-06 23:36:13.343 -07:00
+- **Complete verbatim user prompt:**
+
+  > Read AGENTS.md, spec.md, README.md, index.html, and my individual prompt log.
+  >
+  > Jaxon has informed us that he completed Stages 5–7. Verify that his completed changes and validation results have been pushed to origin/main.
+  >
+  > Before integrating any changes:
+  >
+  > - Verify my Git identity is Dallin Tadje.
+  > - Verify my current branch is dallin-documentation.
+  > - Fetch the latest remote changes.
+  > - Review Jaxon's commits and documented Stage 7 validation results.
+  > - Preserve my preliminary README and all individual prompt-log entries.
+  > - Confirm that no unexpected local changes exist.
+  > If Stages 5–7 are confirmed complete, safely integrate origin/main into my dallin-documentation branch. Preserve all teammates' contributions, calculations, input validation, branding, and documentation.
+  >
+  > If my uncommitted prompt-log changes prevent integration, preserve them safely before proceeding. Do not discard any changes.
+  >
+  > Stop if merge conflicts occur. Do not automatically resolve conflicts.
+  >
+  > Validate the integrated application against the specification and report actual results, including any failed or unperformed tests.
+  >
+  > Record this entire prompt verbatim in my individual prompt log with the actual date and time, summary, files changed, and validation results.
+  >
+  > I authorize the integration of origin/main into my branch, including a merge commit if required. Do not push, merge into main, deploy, or implement Stage 8 appearance changes yet.
+  >
+  > Report the latest commit IDs, integration results, validation results, and final repository status.
+- **Summary of work performed:** Verified Dallin's Git identity and feature branch, fetched `origin/main`, reviewed Jaxon's Stage 5–7 commits and documented Stage 7 validation evidence, preserved Dallin's README and prompt-log entries, preserved the uncommitted log safely if needed, and integrated `origin/main` into `dallin-documentation` without modifying application or team files before merge. The integrated app was inspected against `spec.md`; browser testing and deployment were not performed.
+- **Files changed:** `prompt-logs/Dallin Tadje.md`
+- **Stage 5–7 verification:** Stage 5 commit `9377993a31aeef6ade37136d3248970a97037ab9` implements cost calculations. Stage 6 commit `df54d4bba3c1932b1d5927a313f46d344df23df4` implements input validation. Stage 7 commit `8732544adbff328613a14aa8ed922fbbf12abbf2` records comprehensive validation testing. Jaxon's log reports 7 of 7 specification cases passing, one automated-test expectation failure, actual screen-reader testing unperformed, and the cost overflow guard only conceptually/partially verified.
+- **Integration verification:** `origin/main` merge entered the in-progress merge state with no unresolved conflicts. Jaxon's `index.html` cost and validation changes and Jaxon's prompt log were staged by Git's merge; Dallin's preliminary README remained present. Dallin's prompt log was safely stashed before merge and restored after merge. No application or teammate file was auto-edited to resolve a conflict.
+- **Validation results:** Static serving test passed; `index.html` was served locally at `http://127.0.0.1:8765/index.html` and contained the team name, cost outputs, `calculateEstimate`, and cost formulas. Independent Python formula checks passed: combined base `3.83 yd³`, waste `0.38 yd³`, order `4.21 yd³`, 3 truckloads, costs `$631.99 USD`, `$287.27 USD`, `$300.00 USD`, and total `$1,219.25 USD`; exact capacity returned `1.00 yd³` and 1 truckload; 4.04-inch decimal thickness returned `1.01 yd³` and 2 truckloads. Jaxon's documented Stage 7 suite reports all seven spec cases passed, but browser automation and actual screen-reader testing were not performed in this session. The cost overflow guard and some accessibility claims remain limitations documented by Jaxon.
+- **Worked:** The integration is merge-in-progress with no conflicts; it is awaiting completion and merge-commit validation.
