@@ -168,6 +168,37 @@ The tested live page also showed that a negative slab length is rejected and sta
 - The cost-overflow guard and actual screen-reader behavior have documented limitations rather than verified full coverage.
 - The `$0.01 USD` displayed-total versus rounded-line-item discrepancy remains a documented specification/rounding-policy point.
 
+## Sources and External Resources
+
+No API, external dataset, package, framework, or live pricing service is used by the application.
+
+The geometry and unit-conversion rules are documented in `spec.md` and draw on:
+
+- [Math Is Fun: Volume](https://www.mathsisfun.com/geometry/volume.html)
+- [Math Is Fun: Cylinder](https://www.mathsisfun.com/geometry/cylinder.html)
+- [NIST Guide to the SI, Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8)
+
+Waste, truckload, labor-cost, and delivery-charge rules are project-specific business rules specified in `spec.md`, not external data sources.
+
+## Assignment Documentation Status
+
+The repository contains the final specification and validation plan, implementation, individual prompt logs, README, live deployment, screenshots, and team-contribution records required for the CCE 270 submission.
+
+The complete official rubric was not available as a file in this repository. The final review therefore does not assign unverified rubric points or claim presentation attendance. Repository-readiness checks cover the rubric areas that can be verified from project files and documented testing:
+
+- Working application and final-spec implementation
+- Concrete-estimator usefulness and required-purpose documentation
+- Final specification and validation plan
+- Documented Stage 7 and live December 7, 2026 validation evidence
+- README description, intended users, usage, screenshots, local-running instructions, and live link
+- Complete individual prompt logs
+- Individual commits and prompt histories
+- Team-contribution report
+- Live GitHub Pages deployment
+- Stage 8 polish and TA wow-factor presentation styling
+
+Presentation attendance, live-demo delivery, the final official point award, and actual screen-reader/browser-automation coverage were not verified and are not claimed in the repository.
+
 ## Project Structure
 
 ```text
